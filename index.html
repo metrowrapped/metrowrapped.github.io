@@ -1170,8 +1170,8 @@ D.LB.forEach(l=>{if(!l.on||!l.vv.length)return;if(!mv){ctx.strokeStyle=dk?'#0b14
 // stations
 const rb=Math.max(2.2,Math.min(8,1.6+s/8)),lab=[],t=nowT();
 MKEYS.forEach(r=>{const x=sx(r.x),y=sy(r.y);if(x<-12||x>W+12||y<-12||y>H+12)return;
- if(r.v){if(!mv&&s>5){ctx.fillStyle=r.col;ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(x,y,rb*2.1,0,6.2832);ctx.fill();ctx.globalAlpha=1}
-  const rr=rb*(r.d>=3?1.35:1.1);ctx.fillStyle=r.col;ctx.strokeStyle=dk?'#fff':'#14211b';ctx.lineWidth=r.d>=3?2:1.5;ctx.beginPath();ctx.arc(x,y,rr,0,6.2832);ctx.fill();ctx.stroke();
+ if(r.v){if(!mv&&s>5){ctx.fillStyle=r.col;ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x,y,rb*1.9,0,6.2832);ctx.fill();ctx.globalAlpha=1}
+  const rr=rb*(r.d>=3?1.3:1);ctx.fillStyle=r.col;ctx.strokeStyle=dk?'#fff':'#14211b';ctx.lineWidth=r.d>=3?1.5:1.1;ctx.beginPath();ctx.arc(x,y,rr,0,6.2832);ctx.fill();ctx.stroke();
   if(r.d>=3){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,rr*.38,0,6.2832);ctx.fill()}lab.push([r,x,y,2+(r.d>=3?1:0)])}
  else{ctx.fillStyle=dk?'#6b7f90':'#9fb0bf';ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,y,rb*(r.d>=3?.8:.55),0,6.2832);ctx.fill();ctx.globalAlpha=1;lab.push([r,x,y,1+(r.d>=3?1:0)])}});
 // étiquettes
@@ -1180,7 +1180,7 @@ if(!mv&&s>=20){ctx.font='600 11px system-ui,sans-serif';ctx.textBaseline='middle
   ctx.lineWidth=3.2;ctx.strokeStyle=dk?'#0b141cd0':'#f0f4f0d8';ctx.strokeText(nm,x+rb+5,y);ctx.fillStyle=r.v?(dk?'#f1f6f4':'#10201a'):(dk?'#9db0bd':'#52646f');ctx.fillText(nm,x+rb+5,y)})}
 else if(!mv&&s<20){ctx.font='700 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';[['Paris',0,0],['La Défense',-9.1,-2.5],['Versailles',-14.4,6],['Roissy',14,-23],['Orly',3.8,15.6],['Saint-Denis',1.2,-10.6],['Marne-la-Vallée',27.5,2]].forEach(([n,x,y])=>{const px=sx(x),py=sy(y);if(px<20||px>W-20||py<10||py>H-10)return;ctx.lineWidth=3.5;ctx.strokeStyle=dk?'#0b141cc0':'#f0f4f0cc';ctx.strokeText(n,px,py-10);ctx.fillStyle=dk?'#bcd0dc':'#3b4d57';ctx.fillText(n,px,py-10)})}
 }
-function mapOver(ctx,W,H,s,dk,D){const sx=x=>(x-MV.cx)*s+W/2,sy=y=>(y-MV.cy)*s+H/2,rb=Math.max(2.2,Math.min(8,1.6+s/8)),t=nowT();
+function mapOver(ctx,W,H,s,dk,D){const sx=x=>(x-MV.cx)*s+W/2,sy=y=>(y-MV.cy)*s+H/2,rb=Math.max(1.7,Math.min(5.2,1.1+s/15)),t=nowT();
 if(MSEL&&D.P[MSEL]){const p=D.P[MSEL],px=sx(p[0]),py=sy(p[1]),k=MPULSE?((t-MPULSE)%1100)/1100:0;ctx.strokeStyle='#ff3b5c';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(px,py,rb+6,0,6.2832);ctx.stroke();if(MPULSE){ctx.globalAlpha=1-k;ctx.beginPath();ctx.arc(px,py,rb+6+k*26,0,6.2832);ctx.stroke();ctx.globalAlpha=1}}
 // échelle
 const nice=[.1,.2,.5,1,2,5,10,20,50,100],tg=90/s,len=nice.filter(n=>n<=tg*1.4).pop()||.1,px=len*s;
