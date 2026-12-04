@@ -328,6 +328,11 @@ nav button.plus.on .pl{transform:rotate(45deg);transition:transform .25s}
 #wrap .wsl{pointer-events:none}#wrap .wsl.on{z-index:3}#wrap .wsl .wact button{pointer-events:auto}
 #msub{top:var(--hh,59px);transition:transform .25s ease,opacity .2s ease,margin .25s ease}
 #msub.away{transform:translateY(calc(-100% - var(--hh,59px)));opacity:0;pointer-events:none}
+/* bouton Profil (pilule + photo) */
+#me-btn{width:auto;height:42px;border-radius:999px;padding:3px 3px 3px 15px;display:flex;align-items:center;gap:9px;border:1.5px solid var(--g);background:var(--card);color:var(--tx);font-size:14px;font-weight:700;flex:none}
+#me-btn::before{content:'Profil'}
+#me-btn #av{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;border:1.5px solid var(--g);background:var(--bg);font-size:15px}
+header h1{min-width:0;flex:1}#hs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div id="bg"></div>
 <div id="auth" class="hide"></div>
