@@ -1642,8 +1642,8 @@ D.LB.forEach(l=>{if(!l.on||!l.vv.length)return;if(!mv){ctx.strokeStyle=dk?'#0b14
 // stations
 const rb=Math.max(1.5,Math.min(5,1+s/12)),lab=[],t=nowT();
 MKEYS.forEach(r=>{const x=sx(r.x),y=sy(r.y);if(x<-12||x>W+12||y<-12||y>H+12)return;
- if(r.v){if(!mv&&s>5){ctx.fillStyle=r.col;ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(x,y,rb*2.1,0,6.2832);ctx.fill();ctx.globalAlpha=1}
-  const rr=rb*(r.d>=3?1.35:1.1);ctx.fillStyle=r.col;ctx.strokeStyle=dk?'#fff':'#14211b';ctx.lineWidth=r.d>=3?2:1.5;ctx.beginPath();ctx.arc(x,y,rr,0,6.2832);ctx.fill();ctx.stroke();
+ if(r.v){if(!mv&&s>5&&0){ctx.fillStyle=r.col;ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(x,y,rb*2.1,0,6.2832);ctx.fill();ctx.globalAlpha=1}
+  const rr=rb*(r.d>=3?1.35:1.1);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,rr,0,6.2832);ctx.fill();
   if(r.d>=3){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,rr*.38,0,6.2832);ctx.fill()}lab.push([r,x,y,2+(r.d>=3?1:0)])}
  else{ctx.fillStyle=dk?'#6b7f90':'#9fb0bf';ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,y,rb*(r.d>=3?.8:.55),0,6.2832);ctx.fill();ctx.globalAlpha=1;lab.push([r,x,y,1+(r.d>=3?1:0)])}});
 // étiquettes
