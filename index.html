@@ -2090,5 +2090,16 @@ if(G('wrap')&&G('wrap').addEventListener){G('wrap').addEventListener('pointerdow
  if(ses)await enter(ses.user);
  else{let u=null;try{u=JSON.parse(lsGet('mw_user')||'null')}catch(e){}if(u&&u.id&&typeof navigator!='undefined'&&navigator.onLine===false){OFFLINE=true;await enter({id:u.id,email:u.email||'',user_metadata:u.user_metadata||{}})}else showAuth()}
 }catch(err){showAuth('Erreur de connexion : '+err.message)}})();
-
+// glisser vers le bas pour fermer une feuille (modal)
+(function(){const M=document.getElementById('modal');if(!M)return;let y0=0,dy=0,bx=null,t0=0;
+ M.addEventListener('touchstart',e=>{bx=null;if(e.touches.length!=1||(typeof pend!='undefined'&&pend))return;const b=e.target.closest&&e.target.closest('.box');if(!b)return;
+  const top=e.touches[0].clientY-b.getBoundingClientRect().top;if(b.scrollTop>0&&top>34)return;
+  bx=b;y0=e.touches[0].clientY;dy=0;t0=Date.now()},{passive:true});
+ M.addEventListener('touchmove',e=>{if(!bx)return;dy=e.touches[0].clientY-y0;if(dy<=0){bx.style.transform='';return}
+  if(bx.scrollTop>0)return;if(e.cancelable)e.preventDefault();bx.style.animation='none';bx.style.transition='none';bx.style.transform='translateY('+dy+'px)'},{passive:false});
+ const end=()=>{if(!bx)return;const b=bx;bx=null;if(dy<=0){b.style.transform='';return}
+  b.style.transition='transform .25s ease';
+  if(dy>110||(dy>50&&Date.now()-t0<220)){b.style.transform='translateY(100%)';setTimeout(()=>{M.classList.add('hide')},230)}
+  else{b.style.transform='';setTimeout(()=>{b.style.transition='';b.style.animation=''},260)}};
+ M.addEventListener('touchend',end);M.addEventListener('touchcancel',end)})();
 </script></body></html>
