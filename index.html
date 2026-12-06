@@ -491,6 +491,7 @@ const G=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const line=id=>L.find(l=>l[0]==id),vars=l=>l[3]?l[3].split(';').map(v=>v.split('|')):[],all=l=>[...new Set(vars(l).flat())];
 Object.entries(NET).forEach(([id,v])=>{let l=line(id);if(!l){l=[id,v[0],v[1],''];L.push(l)}else if(v[0]&&l[2]!='Métro')l[1]=v[0];l[3]=v[2];l[4]=v[3];l[5]=v[4]});
+{const tk=l=>{const m=/^T(\d+)(.*)$/.exec(l[0]);return m?[+m[1],m[2]]:null},ix=[],tr=[];L.forEach((l,i)=>{if(tk(l)){ix.push(i);tr.push(l)}});tr.sort((a,b)=>{const x=tk(a),y=tk(b);return x[0]-y[0]||(x[1]<y[1]?-1:x[1]>y[1]?1:0)});ix.forEach((i,j)=>{L[i]=tr[j]})}
 const ALLST=[...new Set(L.flatMap(all))].sort((a,b)=>a.localeCompare(b,'fr'));
 const MODES=['Métro','RER','Transilien','Tramway','Câble'],NM={'Métro':'Métro ','RER':'RER ','Transilien':'Transilien ','Tramway':'Tramway ','Câble':'Câble '};
 const dark=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>150};
