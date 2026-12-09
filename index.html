@@ -2151,11 +2151,11 @@ function cmHomeHTML(){if(!ME)return'';
  if(!FEEDT)return `<div class="card ctm cmsk" id="cmh" style="--i:2"><div class="cmhd"><h2>💬 Trajets commentés</h2></div><p class="mut sm" style="margin:6px 0 0">Chargement…</p></div>`;
  const L=cmFr(),s=cmSeen();L.forEach(f=>{if(!s.has(f.id))CMNEW.add(f.id)});
  const nw=L.filter(f=>CMNEW.has(f.id)),n=cmCount();let top,old;
- if(nw.length){top=nw;old=L.filter(f=>!CMNEW.has(f.id))}else{top=L.slice(0,2);old=L.slice(2)}
+ top=L.slice(0,1);old=L.slice(1);
  const empty=!L.length;
  return `<div class="card ctm" id="cmh" style="--i:2">${n?`<span class="cmbadge" id="cmbadge" aria-label="${n} non vu${n>1?'s':''}">${n}</span>`:''}<div class="cmhd"><h2>💬 Trajets commentés</h2><span class="cmsub">${empty?'':nw.length?`${n?n+' nouveau'+(n>1?'x':''):'tout vu'}`:'tout est à jour ✓'}</span></div>
  ${empty?'<p class="mut cmempty">Quand un ami ajoute un petit mot à son trajet, il apparaît ici et tu peux réagir avec un emoji.</p>':top.map(f=>cmItem(f)).join('')}
- ${old.length?`<details class="cmold"><summary><span>Anciens trajets commentés</span><b>${old.length}</b></summary>${old.slice(0,30).map(f=>cmItem(f)).join('')}</details>`:''}</div>`}
+ ${old.length?`<details class="cmold"><summary><span>Autres trajets commentés</span><b>${old.length}</b></summary>${old.slice(0,30).map(f=>cmItem(f)).join('')}</details>`:''}</div>`}
 function cmObserve(){const root=G('cmh');if(!root||!('IntersectionObserver'in window))return;const s=cmSeen();
  if(CMTM)CMTM.disconnect();const timers=new Map();
  CMTM=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.dataset.cid;
