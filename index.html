@@ -683,6 +683,10 @@ html.lt{--oth:#39414a}
 .hapt{margin-top:10px;width:100%}
 
 input.hpx{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0!important;visibility:visible;z-index:5;border:0;background:none;-webkit-appearance:auto;cursor:pointer}
+
+.pgb{margin:10px 0 4px;text-align:left}.pgh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.pgb i{display:block;height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.pgb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),#37c58f);text-decoration:none}
+.pgd{margin-top:12px;text-align:left}.pgt{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.pgl{display:flex;flex-wrap:wrap;gap:5px}.pgc{font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--bd);line-height:1.2}.pgc.m{background:#f0a21b1f;border-color:#f0a21b66}.pgc.d{opacity:.6;background:#00855a1a;border-color:#00855a44}
+.pgf{margin-top:10px}.pgf summary{font-size:12px;color:var(--mut);cursor:pointer;margin-bottom:6px}.pgd{max-height:42vh;overflow:auto}
 </style></head><body>
 <div id="bg"></div>
 <div id="auth" class="hide"></div>
@@ -2760,6 +2764,40 @@ if(IOSH){
  const sched=()=>{if(pend)return;pend=true;setTimeout(scan,60)};
  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});sched();
 }
+
+// ----- détail de l'avancement des badges (ce qu'il reste à faire) -----
+const PGLN=id=>{const l=line(id);return l?(NM[l[2]]||'')+id:String(id)};
+const PGMONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const PGDAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],PGQ=['nuit','matin','après-midi','soir'];
+const PGGRP={gm:()=>M,g2:()=>['3bis','7bis'],gr:()=>R5,gt:()=>T14,gx:()=>X9,ga:()=>[...M,...R5,...X9,...T14,'C1']};
+const ARRN=i=>i==0?'1er':(i+1)+'e';
+const PGDET={
+ alpha:c=>{const s=new Set();c.desc.forEach(k=>{if(STX[k]&&/[a-z]/.test(k.charAt(0)))s.add(k.charAt(0))});return LET.map(x=>[x.toUpperCase(),s.has(x)])},
+ gares:c=>GARES.map(g=>[g[0],g.some(x=>c.ends.has(wk(x)))]),
+ air:c=>['Roissy-CDG','Orly','Le Bourget'].map((n,i)=>[n,AIRP[i].some(x=>c.ends.has(wk(x)))]),
+ monu:c=>['Tour Eiffel','Arc de Triomphe','Sacré-Cœur','Louvre','Panthéon','Opéra','Notre-Dame','Concorde','Invalides'].map((n,i)=>[n,MONU[i].some(x=>c.desc.has(wk(x)))]),
+ deep:c=>GR_DEEP.map(x=>[x,c.desc.has(wk(x))]),
+ arr:c=>ARRSET.map((S,i)=>[ARRN(i),[...c.desc].some(k=>S.has(k))]),
+ q4:c=>['0h–6h','6h–12h','12h–18h','18h–24h'].map((n,i)=>[n,c.qs.has(i)]),
+ wake:c=>PGMONTHS.map((n,i)=>[n+' · ligne '+(i+1),c.wake.has(i+1)]),
+ bingo:c=>{const o=[];for(let d=0;d<7;d++)for(let q=0;q<4;q++)o.push([PGDAYS[d]+' · '+PGQ[q],c.cells.has(d*4+q)]);return o},
+ poly:c=>L.map(l=>[PGLN(l[0]),c.used.has(String(l[0]))]),
+ tic:c=>hubKeys().map(([k,ls])=>{const n=ls.filter(l=>{const v=c.vis[l];return v&&new Set([...v].map(wk)).has(k)}).length;return[(NAMEOF[k]||k)+' · '+n+'/'+ls.length+' lignes',n==ls.length,n/ls.length]})
+};
+function pgItems(b,c){
+ if(PGDET[b.id])return PGDET[b.id](c);
+ if(PGGRP[b.id])return PGGRP[b.id]().map(id=>[PGLN(id),isFin(c,id)]);
+ if(/^[mrxtc]/.test(b.id)&&line(b.id.slice(1))&&b.p){const id=b.id.slice(1),s=all(line(id)),v=c.vis[id]||new Set();return s.map(x=>[x,v.has(x)])}
+ return null}
+function pgHTML(b,c){const it=pgItems(b,c);if(!it||!it.length)return '';
+ const miss=it.filter(x=>!x[1]),done=it.filter(x=>x[1]);if(!miss.length)return '';
+ miss.sort((a,b)=>(b[2]||0)-(a[2]||0));
+ const ch=(x,k)=>`<span class="pgc ${k}">${esc(x[0])}</span>`;
+ return `<div class="pgd"><p class="pgt">Il te manque · ${miss.length}</p><div class="pgl">${miss.map(x=>ch(x,'m')).join('')}</div>${done.length?`<details class="pgf"><summary>Déjà fait · ${done.length}</summary><div class="pgl">${done.map(x=>ch(x,'d')).join('')}</div></details>`:''}</div>`}
+{const _sb=showBadge;showBadge=function(id,own){_sb.apply(this,arguments);try{if(!own)return;const b=BADGES.find(x=>x.id==id);if(!b)return;const c=bctx(T);if(b.t(c))return;const box=G('modal').querySelector('.box');if(!box)return;
+ const p=b.p&&b.p(c);const pd=[...box.querySelectorAll('div')].find(d=>/^Progression :/.test(d.textContent.trim())&&!d.querySelector('div'));
+ if(p&&pd){const pc=p[1]?Math.max(0,Math.min(100,Math.round(p[0]/p[1]*100))):0;pd.outerHTML=`<div class="pgb"><div class="pgh"><span>Progression</span><b>${p[0].toLocaleString('fr-FR')} / ${p[1].toLocaleString('fr-FR')}</b></div><i><u style="width:${pc}%"></u></i></div>`+pgHTML(b,c)}
+ else if(pgHTML(b,c)){const anchor=box.querySelector('.b2');const h=pgHTML(b,c);anchor?anchor.insertAdjacentHTML('beforebegin',h):box.insertAdjacentHTML('beforeend',h)}}catch(_){}}}
 
 // ---------- Carte du réseau ----------
 const LAT0=48.86,LON0=2.35,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
