@@ -687,6 +687,8 @@ input.hpx{position:absolute!important;inset:0;width:100%!important;height:100%!i
 .pgb{margin:10px 0 4px;text-align:left}.pgh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.pgb i{display:block;height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.pgb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),#37c58f);text-decoration:none}
 .pgd{margin-top:12px;text-align:left}.pgt{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.pgl{display:flex;flex-wrap:wrap;gap:5px}.pgc{font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--bd);line-height:1.2}.pgc.m{background:#f0a21b1f;border-color:#f0a21b66}.pgc.d{opacity:.6;background:#00855a1a;border-color:#00855a44}
 .pgf{margin-top:10px}.pgf summary{font-size:12px;color:var(--mut);cursor:pointer;margin-bottom:6px}.pgd{max-height:42vh;overflow:auto}
+
+input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 </style></head><body>
 <div id="bg"></div>
 <div id="auth" class="hide"></div>
@@ -2757,7 +2759,7 @@ const IOSH=/iPhone|iPad|iPod/.test(navigator.userAgent)||window.__hapx;
 if(IOSH){
  const SEL='button,nav [data-t],.chips>*,.seg>*,[data-rkt],[data-pick],[data-go]';
  const done=new WeakSet();let pend=false;
- const add=el=>{if(done.has(el))return;done.add(el);if(el.disabled||el.querySelector(':scope>input.hpx')||el.closest('summary,label'))return;if(el.tagName=='INPUT'||el.tagName=='SELECT'||el.tagName=='TEXTAREA')return;
+ const add=el=>{if(done.has(el))return;if(!el.offsetHeight||!el.offsetWidth)return;done.add(el);if(el.offsetHeight>60||el.offsetWidth>280||el.closest('[data-scr],#hist,.hist,.tl,.list'))return;if(el.disabled||el.querySelector(':scope>input.hpx')||el.closest('summary,label'))return;if(el.tagName=='INPUT'||el.tagName=='SELECT'||el.tagName=='TEXTAREA')return;
   const cs=getComputedStyle(el);if(cs.display=='none'||cs.filter!='none'||parseFloat(cs.opacity)<1||el.closest('.lock'))return;if(cs.position=='static')el.style.position='relative';el.style.isolation='isolate';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.className='hpx';i.tabIndex=-1;i.setAttribute('aria-hidden','true');el.appendChild(i)};
  const scan=()=>{pend=false;if(!hapOn())return;document.querySelectorAll(SEL).forEach(add)};
