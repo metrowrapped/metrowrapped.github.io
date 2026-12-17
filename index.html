@@ -2809,7 +2809,7 @@ BADGES.push(
 {id:'ns',e:'↕️',n:'du Nord au Sud',d:'Aller à Gisors et à Montargis',t:c=>NSP.every(x=>c.ends.has(x[1])),p:c=>[NSP.filter(x=>c.ends.has(x[1])).length,2]},
 {id:'eo',e:'↔️',n:'d’Est en ouest',d:'Aller à Dreux et à Château-Thierry',t:c=>EOP.every(x=>c.ends.has(x[1])),p:c=>[EOP.filter(x=>c.ends.has(x[1])).length,2]});
 {const cat=n=>CATS.find(x=>x[0]==n)[1];cat('Social').push('bs');cat('Stations').push('ns','eo')}
-Object.assign(RARF,{bs:2,ns:2,eo:2});
+Object.assign(RARF,{bs:0,ns:2,eo:2});
 PGDET.ns=c=>NSP.map(x=>[x[0],c.ends.has(x[1])]);PGDET.eo=c=>EOP.map(x=>[x[0],c.ends.has(x[1])]);
 setTimeout(bsCheck,3500);setInterval(bsCheck,45000);
 
