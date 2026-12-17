@@ -833,7 +833,7 @@ async function enter(user){
   bio:pr.bio||'',
   share:true
  };
- ME.favs=cleanFavs(pr.stats&&pr.stats.favs);ME.rs=Array.isArray(pr.stats&&pr.stats.rs)?pr.stats.rs.filter(s=>typeof s=='string').slice(0,300):[];ME.esc=pr.stats&&pr.stats.esc?1:0;ME.lb=pr.stats&&(pr.stats.lb===1||pr.stats.lb===0)?pr.stats.lb:null;ME.fco=(()=>{let o=pr.stats&&pr.stats.fco;if(!o||typeof o!='object'||Array.isArray(o)){try{o=JSON.parse(localStorage.getItem('fco_'+user.id)||'{}')}catch(e){o={}}}const r={};Object.keys(o||{}).slice(0,40).forEach(k=>{const a=o[k];if(Array.isArray(a))r[String(k).slice(0,400)]=a.slice(0,6).map(c=>({n:String(c&&c.n||'').slice(0,24),...(c&&typeof c.f=='string'?{f:c.f.slice(0,60)}:{})})).filter(c=>c.n)});return r})();
+ ME.favs=cleanFavs(pr.stats&&pr.stats.favs);ME.rs=Array.isArray(pr.stats&&pr.stats.rs)?pr.stats.rs.filter(s=>typeof s=='string').slice(0,300):[];ME.esc=pr.stats&&pr.stats.esc?1:0;ME.bs=pr.stats&&pr.stats.bs?1:0;ME.lb=pr.stats&&(pr.stats.lb===1||pr.stats.lb===0)?pr.stats.lb:null;ME.fco=(()=>{let o=pr.stats&&pr.stats.fco;if(!o||typeof o!='object'||Array.isArray(o)){try{o=JSON.parse(localStorage.getItem('fco_'+user.id)||'{}')}catch(e){o={}}}const r={};Object.keys(o||{}).slice(0,40).forEach(k=>{const a=o[k];if(Array.isArray(a))r[String(k).slice(0,400)]=a.slice(0,6).map(c=>({n:String(c&&c.n||'').slice(0,24),...(c&&typeof c.f=='string'?{f:c.f.slice(0,60)}:{})})).filter(c=>c.n)});return r})();
  if(!ME.favs.length){try{ME.favs=cleanFavs(JSON.parse(localStorage.getItem('favs_'+user.id)||'[]'))}catch(e){}}
  ME.theme=cleanTh((pr.stats&&pr.stats.th)||lsGet('mw_theme')||'def');ME.mode=cleanMd((pr.stats&&pr.stats.md)||lsGet('mw_mode')||'auto');lsSet('mw_theme',ME.theme);lsSet('mw_mode',ME.mode);applyTheme(ME.theme,ME.mode);
  ME.np=loadNP();ME.bc={};qLoad();
@@ -2047,7 +2047,7 @@ function xpChal(A){if(!A.length)return{xp:0,cur:0,done:0};
  return{xp,cur:run,done}}
 let _xpc=null;
 function xpOf(){if(!ME)return{st:0,bd:0,ch:0,total:0,streak:0,nb:0};
- const A=[...T].sort((a,b)=>a.t-b.t),key=A.length+'|'+A.reduce((s,x)=>s+(x.t%1e6)+(x.co||[]).length*7,0)+'|'+(A[0]&&A[0].id)+'|'+wkKey(new Date())+'|'+(typeof RXN!='undefined'?RXN:0)+'|'+A.reduce((n,x)=>n+(x.cm?1:0),0)+'|'+(ME.esc?1:0);
+ const A=[...T].sort((a,b)=>a.t-b.t),key=A.length+'|'+A.reduce((s,x)=>s+(x.t%1e6)+(x.co||[]).length*7,0)+'|'+(A[0]&&A[0].id)+'|'+wkKey(new Date())+'|'+(typeof RXN!='undefined'?RXN:0)+'|'+A.reduce((n,x)=>n+(x.cm?1:0),0)+'|'+(ME.esc?1:0)+'|'+(ME.bs?1:0);
  if(_xpc&&_xpc.k==key)return _xpc.v;
  const st=xpStations(A);let ids=[];try{ids=badgeIds(T)}catch(_){}const bd=ids.reduce((s,id)=>s+badgeXP(id),0),c=xpChal(A);
  const v={st,bd,ch:c.xp,total:st+bd+c.xp,streak:c.cur,nb:ids.length,nc:c.done};_xpc={k:key,v};return v}
@@ -2582,7 +2582,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 
 
 // ----- restriction d'un ami : il ne voit plus mon historique ni mes trajets commentés (seulement mes stats) -----
-{const _f=fullStats;fullStats=function(){const s=_f.apply(this,arguments);s.rs=(ME&&ME.rs)||[];s.fco=(ME&&ME.fco)||{};s.esc=ME&&ME.esc?1:0;return s}}
+{const _f=fullStats;fullStats=function(){const s=_f.apply(this,arguments);s.rs=(ME&&ME.rs)||[];s.fco=(ME&&ME.fco)||{};s.esc=ME&&ME.esc?1:0;s.bs=ME&&ME.bs?1:0;return s}}
 {const _c=cleanSum;cleanSum=function(u){const r=_c.apply(this,arguments);if(r)r.rst=u&&u.rst?1:0;return r}}
 const isRst=uid=>{const p=PROF[uid];return !!(p&&p.sum&&p.sum.rst)};
 {const _l=lastTripCardC;lastTripCardC=function(u,uid){if(u&&u.rst)return'';return _l.apply(this,arguments)}}
@@ -2798,6 +2798,20 @@ function pgHTML(b,c){const it=pgItems(b,c);if(!it||!it.length)return '';
  const p=b.p&&b.p(c);const pd=[...box.querySelectorAll('div')].find(d=>/^Progression :/.test(d.textContent.trim())&&!d.querySelector('div'));
  if(p&&pd){const pc=p[1]?Math.max(0,Math.min(100,Math.round(p[0]/p[1]*100))):0;pd.outerHTML=`<div class="pgb"><div class="pgh"><span>Progression</span><b>${p[0].toLocaleString('fr-FR')} / ${p[1].toLocaleString('fr-FR')}</b></div><i><u style="width:${pc}%"></u></i></div>`+pgHTML(b,c)}
  else if(pgHTML(b,c)){const anchor=box.querySelector('.b2');const h=pgHTML(b,c);anchor?anchor.insertAdjacentHTML('beforebegin',h):box.insertAdjacentHTML('beforeend',h)}}catch(_){}}}
+
+// ----- badges : best seller, du Nord au Sud, d'Est en ouest -----
+const bsBest=()=>{let m=0;try{(FEED||[]).forEach(f=>{if(f.user_id!=ME.id||!f.comment)return;const s=new Set();(f.reactions||[]).forEach(r=>(r.users||[]).forEach(u=>{if(u&&u.id&&u.id!=ME.id)s.add(u.id)}));if(s.size>m)m=s.size})}catch(_){}return m};
+function bsCheck(){if(!ME||ME.bs)return;if(bsBest()>=5){ME.bs=1;try{rxnSync(true)}catch(_){}}}
+{const _b=bctx;bctx=function(R){const c=_b.apply(this,arguments);const full=typeof T!='undefined'&&R.length&&R.length===T.length;c.bs=full&&ME&&ME.bs?1:0;c.bsn=full?(ME&&ME.bs?5:Math.min(bsBest(),5)):0;return c}}
+const NSP=[['Gisors','gisors'],['Montargis','montargis']],EOP=[['Dreux','dreux'],['Château-Thierry','chateauthierry']];
+BADGES.push(
+{id:'bs',e:'📖',n:'best seller',d:'Faire un trajet commenté qui reçoit au moins 5 réactions de 5 joueurs différents',t:c=>!!c.bs,p:c=>[c.bsn,5]},
+{id:'ns',e:'↕️',n:'du Nord au Sud',d:'Aller à Gisors et à Montargis',t:c=>NSP.every(x=>c.ends.has(x[1])),p:c=>[NSP.filter(x=>c.ends.has(x[1])).length,2]},
+{id:'eo',e:'↔️',n:'d’Est en ouest',d:'Aller à Dreux et à Château-Thierry',t:c=>EOP.every(x=>c.ends.has(x[1])),p:c=>[EOP.filter(x=>c.ends.has(x[1])).length,2]});
+{const cat=n=>CATS.find(x=>x[0]==n)[1];cat('Social').push('bs');cat('Stations').push('ns','eo')}
+Object.assign(RARF,{bs:2,ns:2,eo:2});
+PGDET.ns=c=>NSP.map(x=>[x[0],c.ends.has(x[1])]);PGDET.eo=c=>EOP.map(x=>[x[0],c.ends.has(x[1])]);
+setTimeout(bsCheck,3500);setInterval(bsCheck,45000);
 
 // ---------- Carte du réseau ----------
 const LAT0=48.86,LON0=2.35,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
