@@ -2453,7 +2453,7 @@ const AUTH_DOMAIN='metrowrapped.github.io';
 const pHex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pseudoMail=p=>'p'+pHex(String(p).trim().toLowerCase().normalize('NFC'))+'@'+AUTH_DOMAIN;
 async function doAuth(){const err=m=>{G('aerr').textContent=m},pw=G('pw').value;
- if(pw.length<6)return err('Mot de passe : 6 caractères minimum.');
+ if(authMode=='reg'&&pw.length<6)return err('Mot de passe : 6 caractères minimum.');
  try{
   if(authMode=='reg'){
    const ps=G('rp').value.trim().replace(/\s+/g,' ');if(ps.length<2)return err('Pseudo : 2 caractères minimum.');
