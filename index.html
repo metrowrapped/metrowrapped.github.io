@@ -2575,12 +2575,12 @@ function badgesCard(ids,own,bcm){const set=new Set(ids||[]);bcm=bcm||{};const al
  return `<div class="card" style="--i:1"><h2>Badges · ${set.size}/${BADGES.length}</h2>${pv.length?`<div class="bgs bpv">${pv.map(btn).join('')}</div>`:'<p class="mut" style="margin:6px 0 10px">Aucun badge pour l’instant.</p>'}<div class="bfull hide">${full}</div>${own?`<button class="alt" data-bdt="1">Voir tous les badges ▾</button>`:''}${own?'<p class="mut sm" style="margin-bottom:0">Touche un badge pour voir comment l’obtenir.</p>':''}</div>`}
 
 // ---------- Nouveaux badges : Bingo & tic tac toe ----------
-let _HUBS=null;const hubKeys=()=>_HUBS||(_HUBS=Object.keys(STX).map(k=>[k,[...STX[k]].map(String).filter(id=>(line(id)||[])[2]=='Métro')]).filter(x=>x[1].length>=3));
+let _HUBS=null;const hubKeys=()=>_HUBS||(_HUBS=Object.keys(STX).map(k=>[k,[...STX[k]].map(String).filter(id=>['Métro','RER'].includes((line(id)||[])[2]))]).filter(x=>x[1].length>=3));
 {const _b=bctx;bctx=function(R){const c=_b.apply(this,arguments),cells=new Set();R.forEach(x=>{const d=new Date(x.t);cells.add(((d.getDay()+6)%7)*4+Math.floor(d.getHours()/6))});c.cells=cells;
  let _h=null;Object.defineProperty(c,'hubN',{get(){if(_h!=null)return _h;const VK={};let n=0;for(const[k,ls]of hubKeys()){if(ls.every(l=>{if(!c.vis[l])return false;const S=VK[l]||(VK[l]=new Set([...c.vis[l]].map(wk)));return S.has(k)}))n++}return _h=n}});return c}}
 BADGES.push(
 {id:'bingo',e:'🎟️',n:'Bingo!',d:'Prendre le métro à chaque quart de la journée (nuit, matin, après-midi, soir) pour chaque jour de la semaine : 28 cases à cocher',t:c=>c.cells.size==28,p:c=>[c.cells.size,28]},
-{id:'tic',e:'💣',n:'tic tac toe',d:'Passer dans 5 hubs (stations de métro avec 3 lignes ou plus) avec chacune de leurs lignes de métro',t:c=>c.hubN>=5,p:c=>[Math.min(c.hubN,5),5]});
+{id:'tic',e:'💣',n:'tic tac toe',d:'Passer dans 5 hubs (stations avec 3 lignes de métro ou RER, ou plus) avec chacune de leurs lignes (les RER comptent comme des lignes)',t:c=>c.hubN>=5,p:c=>[Math.min(c.hubN,5),5]});
 {const cat=n=>CATS.find(x=>x[0]==n)[1];cat('Calendrier').push('bingo');cat('Stations').push('tic')}
 Object.assign(RARF,{bingo:2,tic:2});
 
