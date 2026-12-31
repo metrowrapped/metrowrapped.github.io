@@ -704,7 +704,7 @@ input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-sele
 .wzoom,.wmapbox{position:relative}.wzoom{width:100%;max-width:360px;border-radius:26px;overflow:hidden;background:#0b1020;box-shadow:0 14px 34px rgba(0,0,0,.28);margin-top:10px}
 .wzs{display:block;width:100%;height:auto;aspect-ratio:340/280}
 .wzs .zsn{fill:none;stroke:#2c5a9c;stroke-width:2.6;stroke-linecap:round;opacity:.95}.wzs .znet path{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.wzs .zl{fill:none;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wzs .zd{fill:none;stroke:#fff;stroke-width:7px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wzs .zl{fill:none;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wzs .zcite{fill:#f4c63c;stroke:#2c5a9c;stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.wzs .zd{fill:none;stroke:#fff;stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .wzs .znb{opacity:0;font-weight:700;fill:#fff}.wzs .znb text{paint-order:stroke;stroke:#0b1020;stroke-width:.3em;stroke-linejoin:round}
 .wzs .zpin{fill:#FFC862;stroke:#fff;stroke-width:3px;vector-effect:non-scaling-stroke}.wzs .zrg{fill:none;stroke:#FFC862;stroke-width:2px;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0}
 .wsl.on .wzs .zrg{animation:wrp 2s ease-out infinite;animation-delay:5.2s}.wsl.on .wzs .zrg.r2{animation-delay:5.9s}
@@ -3184,7 +3184,10 @@ function w2Fit(mp,W,H,pad){const cl=W2C,P0=mp.pts;if(!P0.length)return{pts:[],se
  const w=x1-x0,h=y1-y0,s=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*s)/2,oy=(H-h*s)/2,m={};
  P.forEach(p=>{p.x=ox+(p.X-x0)*s;p.y=oy+(p.Y-y0)*s;m[p.k]=p});return{pts:P,segs:mp.segs.map(e=>({...e,a:m[e.a.k],b:m[e.b.k]}))}}
 let W2NET=null;
-function w2Net(){if(W2NET)return W2NET;const out=[];L.forEach(l=>{if(l[2]!='Métro'&&l[2]!='RER')return;vars(l).forEach(br=>{const pts=br.map(w2st).filter(Boolean);if(pts.length>1)out.push({l:l[0],c:l[1],m:l[2],d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')})})});return W2NET=out}
+function w2CR(p,n){if(p.length<3)return p;const o=[p[0]],g=i=>p[Math.max(0,Math.min(p.length-1,i))];for(let i=0;i<p.length-1;i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)))}}return o}
+function w2Net(){if(W2NET)return W2NET;const out=[];L.forEach(l=>{if(l[2]!='Métro'&&l[2]!='RER')return;vars(l).forEach(br=>{const pts=br.map(w2st).filter(Boolean);if(pts.length>1)out.push({l:l[0],c:l[1],m:l[2],d:'M'+w2CR(pts,3).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')})})});return W2NET=out}
+const W2CITE=[[48.8574,2.3397],[48.8570,2.3420],[48.8568,2.3446],[48.8566,2.3470],[48.8560,2.3490],[48.8550,2.3508],[48.8540,2.3524],[48.8528,2.3534],[48.8519,2.3524],[48.8523,2.3504],[48.8530,2.3486],[48.8537,2.3466],[48.8542,2.3446],[48.8550,2.3426],[48.8560,2.3409],[48.8568,2.3399]];
+function w2Cite(){let p=W2CITE.map(q=>w2xy(q[0],q[1]));const v=seine().map(q=>w2xy(q[0],q[1])),cx=p.reduce((t,q)=>t+q[0],0)/p.length,cy=p.reduce((t,q)=>t+q[1],0)/p.length;let best=null,bd=1e9;for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],dx=b[0]-a[0],dy=b[1]-a[1],t=w2cl(((cx-a[0])*dx+(cy-a[1])*dy)/(dx*dx+dy*dy||1),0,1),q=[a[0]+dx*t,a[1]+dy*t],dd=Math.hypot(q[0]-cx,q[1]-cy);if(dd<bd){bd=dd;best=q}}if(best)p=p.map(q=>[q[0]+best[0]-cx,q[1]+best[1]-cy]);const n=p.length,c=w2CR([p[n-1],...p,p[0],p[1]],5).slice(5,5*(n+1)+1);return 'M'+c.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z'}
 function w2Seine(){const v=seine().map(p=>w2xy(p[0],p[1]));if(v.length<3)return'';const a=v[0],b=v[v.length-1],e0=[a[0]-(v[1][0]-a[0])*.8,a[1]-(v[1][1]-a[1])*.8],e1=[b[0]+(b[0]-v[v.length-2][0])*.8,b[1]+(b[1]-v[v.length-2][1])*.8],P=[e0,...v,e1];
  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}return d}
 function w2Part(pts,f){if(f<=0)return'';if(f>=1)return pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');let tot=0;const ls=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ls.push(l);tot+=l}
@@ -3215,22 +3218,23 @@ function w2Heat(d){const DAY=864e5,dm=d.dm,mx=Math.max(1,...Object.values(dm)),l
 // ----- slide QG : zoom depuis Paris -----
 let W2Z=null;
 function w2QGSlide(d,P,nm){const q=d.qd;if(!q)return null;const c=w2st(q.n);if(!c)return null;const lines=[];
- q.thr.forEach(id=>{const l=line(id);if(!l||(l[2]!='Métro'&&l[2]!='RER'))return;vars(l).forEach(br=>{const i=br.findIndex(n=>wk(n)==q.k);if(i<0)return;const pts=br.map(w2st),A=[],B=[];for(let k=0;k<=i;k++)if(pts[k])A.push(pts[k]);for(let k=br.length-1;k>=i;k--)if(pts[k])B.push(pts[k]);if(A.length>1)lines.push({c:l[1],pts:A});if(B.length>1)lines.push({c:l[1],pts:B})})});
+ q.thr.forEach(id=>{const l=line(id);if(!l||(l[2]!='Métro'&&l[2]!='RER'))return;vars(l).forEach(br=>{const i=br.findIndex(n=>wk(n)==q.k);if(i<0)return;const pts=br.map(w2st),A=[],B=[];for(let k=0;k<=i;k++)if(pts[k])A.push(pts[k]);for(let k=br.length-1;k>=i;k--)if(pts[k])B.push(pts[k]);if(A.length>1)lines.push({c:l[1],pts:w2CR(A,10)});if(B.length>1)lines.push({c:l[1],pts:w2CR(B,10)})})});
  W2Z={c,lines,q};const net=w2Net().map(n=>`<path d="${n.d}"/>`).join(''),mxl=Math.max(1,...q.lines.map(x=>x[1]));
  const tile=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
  return [[P.yellow[0],P.yellow[1],P.yellow[2]],wsh('width:70vw;height:70vw;right:-26vw;bottom:-22vw;background:var(--b2);border-radius:50%;opacity:.8')+
-  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton QG</div><div class="wzoom wa" data-w2="zoom" style="--d:.1s"><svg class="wzs" viewBox="-135 -111 270 222" preserveAspectRatio="xMidYMid slice"><path class="zsn" d="${w2Seine()}"/><g class="znet">${net}</g><g class="znb"></g><g class="zhl">${lines.map(l=>`<polyline class="zl" stroke="${w2vc(l.c)}" points=""/>`).join('')}</g><circle class="zrg"/><circle class="zrg r2"/><circle class="zpin"/></svg><div class="wzcap"><span>Paris</span></div></div>
+  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton QG</div><div class="wzoom wa" data-w2="zoom" style="--d:.1s"><svg class="wzs" viewBox="-135 -111 270 222" preserveAspectRatio="xMidYMid slice"><path class="zsn" d="${w2Seine()}"/><path class="zcite" d="${w2Cite()}"/><g class="znet">${net}</g><g class="znb"></g><g class="zhl">${lines.map(l=>`<polyline class="zl" stroke="${w2vc(l.c)}" points=""/>`).join('')}</g><circle class="zrg"/><circle class="zrg r2"/><circle class="zpin"/></svg><div class="wzcap"><span>Paris</span></div></div>
   <div class="wqn wa" style="--d:3.4s"><div class="wqh" style="${w2fs(q.n,9)}">${esc(q.n)}</div><div class="wqs"><b>${q.cnt}</b> passages${q.first?' · depuis le '+new Date(q.first).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):''} · surtout ${w2dp(q.hr)}</div>
   <div class="wqt">${tile(q.up,'⬆️ montée'+(q.up>1?'s':''))}${tile(q.dn,'⬇️ descente'+(q.dn>1?'s':''))}${tile(q.hub,'🔀 changement'+(q.hub>1?'s':''))}</div>
   <div class="wql">${q.lines.map((x,i)=>`<div style="--w:${Math.max(8,x[1]/mxl*100).toFixed(0)}%;--d:${3.7+i*.12}s">${lgl(x[0])}<span>${nm(x[0])}</span><u></u><em>${x[1]}×</em></div>`).join('')}</div></div></div>`,9500]}
 function w2ZoomQG(z){const Z=W2Z;if(!Z)return;const svg=z.querySelector('svg'),A=340/280,w0=270,w1=15,c=Z.c,hl=[...svg.querySelectorAll('.zl')],pin=svg.querySelector('.zpin'),rgs=[...svg.querySelectorAll('.zrg')],nb=svg.querySelector('.znb'),cap=z.querySelector('.wzcap span');
- if(!nb.firstChild){let h='';Object.keys(STX).forEach(k=>{const g=gk(k);if(!g||k==Z.q.k)return;const p=w2xy(g[0],g[1]);if(Math.hypot(p[0]-c[0],p[1]-c[1])<20)h+=`<path class="zd" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}l.01 0"/><text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" dx=".7em" dy=".3em">${esc(NAMEOF[k]||k)}</text>`});nb.innerHTML=h}
+ if(!svg.dataset.ci){svg.dataset.ci=1;try{const sn=svg.querySelector('.zsn'),ci=svg.querySelector('.zcite'),bb=ci.getBBox(),cx=bb.x+bb.width/2,cy=bb.y+bb.height/2,L=sn.getTotalLength();let bd=1e9,bq=null;for(let i=0;i<=400;i++){const q=sn.getPointAtLength(L*i/400),dd=Math.hypot(q.x-cx,q.y-cy);if(dd<bd){bd=dd;bq=q}}if(bq)ci.setAttribute('transform','translate('+(bq.x-cx).toFixed(2)+' '+(bq.y-cy).toFixed(2)+')')}catch(e){}}
+ if(!nb.firstChild){let h='';Object.keys(STX).forEach(k=>{const g=gk(k);if(!g||k==Z.q.k)return;const p=w2xy(g[0],g[1]);if(Math.hypot(p[0]-c[0],p[1]-c[1])<20)h+=`<path class="zd" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}l.01 0"/>`});nb.innerHTML=h}
  const c0=[c[0]*.12,c[1]*.12];let last='';
  w2Run(t=>{const p=w2cl((t-300)/4600,0,1),e=w2ez(p),w=w0*Math.pow(w1/w0,e),cx=c0[0]+(c[0]-c0[0])*e,cy=c0[1]+(c[1]-c0[1])*e,h=w/A,u=w/340;
   svg.setAttribute('viewBox',`${(cx-w/2).toFixed(2)} ${(cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
   [pin,...rgs].forEach(n=>{n.setAttribute('cx',c[0].toFixed(2));n.setAttribute('cy',c[1].toFixed(2));n.setAttribute('r',(6*u).toFixed(3))});
   hl.forEach((l,i)=>{l.setAttribute('points',w2Part(Z.lines[i].pts,w2ez(w2cl(p*1.15-(i%4)*.03,0,1))))});
-  nb.style.fontSize=(9*u).toFixed(3)+'px';nb.style.opacity=w2cl((p-.7)/.25,0,1);
+  nb.style.opacity=w2cl((p-.6)/.3,0,1);
   const s=p>.92?Z.q.n:p>.35?'Direction '+Z.q.n+'…':'Paris';if(s!==last){last=s;if(cap)cap.textContent=s}},5200)}
 
 // ----- slide carte : exploration -----
@@ -3455,7 +3459,7 @@ function wrapSlides(d){const mo=!!d.mo,P=WPAL,sl=[],u=d.u,L5=(u.bl||[]).slice(0,
  // 16-18 détails de trajets
  if(d.long)sl.push(w2TripSlide(P,P.blue,'Ton trajet le plus long','🐢',d.long,''));
  if(d.short&&d.short!==d.long)sl.push(w2TripSlide(P,P.pink,'Ton trajet le plus court','⚡',d.short,''));
- if(d.cplx)sl.push(w2TripSlide(P,P.orange,'Ton trajet le plus compliqué','🔀',d.cplx,legsOf(d.cplx).length+' lignes différentes à enchaîner'));
+ 
  // 19 humain
  sl.push([[P.red[0],P.red[1],P.red[2]],wsh('width:90vw;height:90vw;right:-38vw;bottom:-26vw;background:var(--b2);border-radius:50%;opacity:.5')+
   `<div class="wc"><div class="wtag wa" style="--d:0s">Côté humain</div>${d.buddy?`<div class="wlead wa" style="--d:.2s">Ton metro-buddy</div><div class="wh1 sm wa" style="--d:.35s;${w2fs(d.buddy[0],13)}">${esc(d.buddy[0])}</div><div class="wh2 wa" style="--d:.6s">${d.buddy[1]} trajets ensemble 🤝</div>`:`<div class="wh1 sm wa" style="--d:.3s">Loup<br>solitaire 🐺</div><div class="wh2 wa" style="--d:.6s">${d.solo} trajet${d.solo>1?'s':''} en solo</div>`}<div class="wlead wa" style="--d:1s">${d.gl.n?`😤 ${d.gl.n} galère${d.gl.n>1?'s':''}${d.gl.bl[0]?' · ligne maudite : '+d.gl.bl[0][0]:''}`:'😌 Aucune galère enregistrée.'}</div></div>`,6000]);
