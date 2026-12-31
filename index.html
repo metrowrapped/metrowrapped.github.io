@@ -1708,7 +1708,7 @@ function wrapCanvas(d){const W=1080,H=1920,cv=document.createElement('canvas');c
  col('Top gares',S5.map(s=>(x,px,y)=>{x.fillStyle='#fff';x.font='700 34px system-ui,sans-serif';const t=s[0].length>17?s[0].slice(0,16)+'…':s[0];x.fillText(t,px,y)}),570);
  [[String(d.n),'trajets'],[fmtH(d.m),'en transport'],[Math.round(d.km).toLocaleString('fr-FR'),'km']].forEach((c,i)=>{const cx=110+i*300;x.fillStyle='#fff';x.font='900 '+(c[0].length>6?52:70)+'px system-ui,sans-serif';x.fillText(c[0],cx,1230);x.fillStyle='#ffffffa0';x.font='600 34px system-ui,sans-serif';x.fillText(c[1],cx,1280)});
  x.fillStyle=P.lime[1];rr(x,110,1350,860,130,65);x.fill();x.fillStyle='#0b0b0b';x.font='900 56px system-ui,sans-serif';x.textAlign='center';x.fillText(d.persona[1]+' '+d.persona[0],W/2,1432);
- x.fillStyle='#0b0b0b';x.font='800 44px system-ui,sans-serif';x.fillText((ME&&ME.pseudo?ME.pseudo+' · ':'')+'metrowrapped.github.io',W/2,1730);return cv}
+ x.font='800 44px system-ui,sans-serif';const tU=(ME&&ME.pseudo?ME.pseudo+' · ':'')+'metrowrapped.github.io',wU=Math.min(960,x.measureText(tU).width+90);x.fillStyle='#0b0b0b';rr(x,W/2-wU/2,1670,wU,90,45);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(tU,W/2,1730);return cv}
 
 // ===== Refonte : accueil, navigation, historique, édition, réactions, stats+ =====
 const MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
