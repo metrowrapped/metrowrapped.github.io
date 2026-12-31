@@ -703,8 +703,8 @@ input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-sele
 /* zoom QG + cartes */
 .wzoom,.wmapbox{position:relative}.wzoom{width:100%;max-width:360px;border-radius:26px;overflow:hidden;background:#0b1020;box-shadow:0 14px 34px rgba(0,0,0,.28);margin-top:10px}
 .wzs{display:block;width:100%;height:auto;aspect-ratio:340/280}
-.wzs .zsn{fill:none;stroke:#2c5a9c;stroke-width:2.6;stroke-linecap:round;opacity:.95}.wzs .znet path{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.wzs .zl{fill:none;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wzs .zcite{fill:#f4c63c;stroke:#2c5a9c;stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.wzs .zd{fill:none;stroke:#fff;stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wzs .zsn{fill:none;stroke:#2c5a9c;stroke-width:2;stroke-linecap:round;opacity:.95}.wzs .znet path{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.wzs .zl{fill:none;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wzs .zcite{fill:#0b1020;stroke:#6f9bd8;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.wzs .zd{fill:none;stroke:#fff;stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .wzs .znb{opacity:0;font-weight:700;fill:#fff}.wzs .znb text{paint-order:stroke;stroke:#0b1020;stroke-width:.3em;stroke-linejoin:round}
 .wzs .zpin{fill:#FFC862;stroke:#fff;stroke-width:3px;vector-effect:non-scaling-stroke}.wzs .zrg{fill:none;stroke:#FFC862;stroke-width:2px;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0}
 .wsl.on .wzs .zrg{animation:wrp 2s ease-out infinite;animation-delay:5.2s}.wsl.on .wzs .zrg.r2{animation-delay:5.9s}
@@ -719,6 +719,10 @@ input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-sele
 .wfr .rfl{stroke:#FF4D8D;stroke-width:1.6px;stroke-dasharray:4 4}.wfr .rfd circle{fill:#FF4D8D;stroke:#fff;stroke-width:2px}.wfr .rfd text{fill:#fff;font-size:11px;font-weight:800;paint-order:stroke;stroke:#0f0f14;stroke-width:3px;opacity:0;transition:opacity .4s}.wfr .rpt{fill:#FFC862;stroke:#fff;stroke-width:2px}
 /* détails trajets */
 .wtr{font-size:19px;font-weight:900;line-height:1.15;margin-top:8px}.wtr i{font-style:normal;opacity:.7}.wrtb{margin-top:10px;background:rgba(0,0,0,.24);border-radius:20px;padding:6px;color:#fff}.wrt{display:block;width:100%;height:auto}
+.wrd{padding:14px 16px;text-align:left;font-weight:800}.wrd .wst,.wrd .wlg{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center}.wrd .wst{min-height:24px}
+.wrd .wst s{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--c);box-sizing:border-box;justify-self:center}.wrd .wst b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrd .wst small{font-size:11px;opacity:.65;font-weight:700;margin-left:8px}
+.wrd .wlg{min-height:52px;align-items:stretch}.wrd .wlg u{justify-self:center;width:8px;border-radius:4px;background:var(--c);display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:3px 0;transform-origin:top;animation:wrdg .7s var(--k,.3s) both}.wrd .wlg u i{width:4px;height:4px;border-radius:50%;background:#fff;opacity:.9}
+.wrd .wlg div{display:flex;align-items:center;gap:10px;font-size:13px}.wrd .wlg em{font-style:normal;opacity:.75;font-weight:700}@keyframes wrdg{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .wseg2{stroke-dasharray:1;stroke-dashoffset:1}.wsl.on .wseg2{animation:wdraw .8s ease-out both;animation-delay:var(--k)}
 .wtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.wtg div{background:var(--ink);color:var(--b1);border-radius:16px;padding:9px 6px;text-align:center}.wtg b{display:block;font-size:20px;font-weight:900}.wtg span{font-size:10px;font-weight:800;opacity:.85}
 .wtm{margin-top:12px;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px}.wchain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wchain em{font-style:normal;opacity:.6}
@@ -764,6 +768,7 @@ input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-sele
 .wfr .fgr line{stroke:#fff;stroke-opacity:.06}.wfr .fl polygon{fill:#1d2c4b;stroke:#86a6dc;stroke-opacity:.6;stroke-width:1.1px;stroke-linejoin:round}.wfr .fk text{fill:#fff;opacity:.2;font-weight:900;letter-spacing:.2em;text-anchor:middle}.wfr .frc{fill:rgba(255,200,98,.13);stroke:#FFC862;stroke-width:2.2px}
 .rbg .zsn,.wrt .zsn{fill:none;stroke:#2c5a9c;stroke-width:2.6;stroke-linecap:round}.wrt .zsn{vector-effect:non-scaling-stroke;stroke-width:7px;opacity:.6}.rbg .znet path,.wrt .znet path{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1px;vector-effect:non-scaling-stroke}
 .rlb{fill:#fff;font-size:11px;font-weight:700;paint-order:stroke;stroke:#0b0b12;stroke-width:3px}.rlb.b{font-size:12px;font-weight:800}.rlb.s{font-size:8px;letter-spacing:.14em;opacity:.85}
+.wpdsc{margin-top:14px;font-size:15px;line-height:1.4;font-weight:700;opacity:.92;max-width:34em}
 </style></head><body>
 <div id="bg"></div>
 <div id="auth" class="hide"></div>
@@ -1793,9 +1798,9 @@ function wrapSlides(d){const mo=!!d.mo,per=mo?MOISL[d.mo-1]:d.y?String(d.y):'tou
  sl.push([[P.purple[0],P.purple[1],P.purple[2]],wsh('width:100vw;height:100vw;right:-50vw;bottom:-30vw;background:var(--b2);border-radius:50%;opacity:.3')+
   `<div class="wc"><div class="wtag wa" style="--d:0s">Distance</div><div class="wh1 giant wa" style="--d:.2s"><i data-n="${Math.round(d.km)}">0</i><small>km</small></div><div class="wtrack wa" style="--d:.7s;--p:${pc}%;--pp:${pc}%"><span></span><b>🚄</b></div><div class="wmk wa" style="--d:.7s"><i>Paris</i><i>Marseille</i></div><div class="wlead wa" style="--d:1s">${mars>=1?`Soit <b>${mars.toFixed(1).replace('.',',')} fois</b> Paris–Marseille.`:`Soit <b>${Math.round(mars*100)} %</b> de Paris–Marseille.`}${d.reach?`<br>Tu aurais pu aller jusqu’à <b>${esc(d.reach[0])}</b>.`:''}</div></div>`]);
  // 6 rythme
- const mx=Math.max(1,...d.hours),part=d.hmax<12?'matin':d.hmax<18?'après-midi':'soir';
+ const mx=Math.max(1,...d.hours),part=d.hmax<5?'de la nuit':d.hmax<12?'du matin':d.hmax<18?'de l’après-midi':d.hmax<22?'du soir':'de la nuit';
  sl.push([[P.green[0],P.green[1],P.green[2]],wsh('width:60vw;height:60vw;right:-20vw;top:-16vw;background:#BAF14D;border-radius:50%')+
-  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton rythme</div><div class="wh1 sm wa" style="--d:.15s">Tu es plutôt<br>du ${part}</div><div class="whours wa" style="--d:.5s">${d.hours.map((h,i)=>`<div><i style="--h:${h/mx*100}%;animation-delay:${.6+i*.03}s"></i><span>${i%6==0?i+'h':''}</span></div>`).join('')}</div><div class="wlead wa" style="--d:1.2s">Ton heure de pointe : <b>${d.hmax} h</b>.<br>Ton jour : <b>${WDAYS[d.dw]}</b>.</div></div>`]);
+  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton rythme</div><div class="wh1 sm wa" style="--d:.15s">Tu es plutôt<br>${part}</div><div class="whours wa" style="--d:.5s">${d.hours.map((h,i)=>`<div><i style="--h:${h/mx*100}%;animation-delay:${.6+i*.03}s"></i><span>${i%6==0?i+'h':''}</span></div>`).join('')}</div><div class="wlead wa" style="--d:1.2s">Ton heure de pointe : <b>${d.hmax} h</b>.<br>Ton jour : <b>${WDAYS[d.dw]}</b>.</div></div>`]);
  // 7 records
  sl.push([[P.yellow[0],P.yellow[1],P.yellow[2]],wsh('width:80vw;height:80vw;left:-30vw;top:-20vw;background:var(--b2);border-radius:50%;opacity:.9')+
   `<div class="wc"><div class="wtag wa" style="--d:0s">Tes records</div><div class="wrec2 wa" style="--d:.3s;transform:rotate(-2deg)"><span>Plus long trajet</span><b>${d.long?fmtDur(dur(d.long)):'—'}</b><em>${d.long?esc(d.long.a)+' → '+esc(d.long.b):''}</em></div><div class="wrec2 wa" style="--d:.55s;transform:rotate(1.6deg)"><span>Journée la plus chargée</span><b>${d.bd?d.bd.n+' trajets':'—'}</b><em>${d.bd?d.bd.d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):''}</em></div><div class="wrec2 wa" style="--d:.8s;transform:rotate(-1deg)"><span>Plus longue série</span><b>${d.streak} jour${d.streak>1?'s':''}</b><em>d’affilée</em></div></div>`]);
@@ -3167,6 +3172,16 @@ wrapData=function(y,m){const d=_w2wd(y,m);if(!d)return d;
  const ok=d.R.filter(x=>(x.p||[]).length>=2&&dur(x)>0);
  d.short=ok.slice().sort((a,b)=>dur(a)-dur(b)||(a.p.length-b.p.length))[0]||null;
  d.cplx=d.R.filter(x=>legsOf(x).length>=3).sort((a,b)=>legsOf(b).length-legsOf(a).length||dur(b)-dur(a))[0]||null;
+{const n=d.n||1,hr=d.hours,nt=(hr.slice(22).reduce((a,b)=>a+b,0)+hr.slice(0,5).reduce((a,b)=>a+b,0)),er=hr.slice(5,9).reduce((a,b)=>a+b,0),pc=v=>Math.round(v/n*100),tl=(d.u.bl||[])[0],lgn=d.R.reduce((t,x)=>t+legsOf(x).length,0)||1,co=d.R.filter(x=>x.co&&x.co.length).length,avg=Math.round(d.m/n);
+ const D={'Le noctambule':`Plus d’un trajet sur cinq se fait entre 22 h et 5 h du matin (${pc(nt)} % chez toi). Tu connais les derniers métros, les rames vides et les retours tardifs.`,
+ 'Le lève-tôt':`Plus d’un tiers de tes trajets ont lieu entre 5 h et 9 h (${pc(er)} % chez toi). Tu es déjà en route quand la plupart des gens dorment encore.`,
+ 'Le fidèle':`Plus de 60 % de tes trajets se font sur une seule ligne${tl?', la '+tl[0]:''} (${tl?Math.round(tl[1]/lgn*100):0} % chez toi). Tu en connais les stations et les habitudes par cœur.`,
+ 'L’explorateur':`Tu as pris au moins 10 lignes différentes (${d.u.l} chez toi) : métro, RER, Transilien ou tram, tu ne te limites pas à ton trajet habituel.`,
+ 'Le stratège':`Au moins un trajet sur quatre comporte une correspondance (${pc(d.u.chn||0)} % chez toi). Tu sais enchaîner les lignes sans te perdre dans les couloirs.`,
+ 'Le sociable':`Au moins la moitié de tes trajets se font accompagné (${pc(co)} % chez toi). Le métro est surtout un moment à partager.`,
+ 'Le marathonien':`Tes trajets durent en moyenne plus de 40 minutes (${avg} min chez toi). Ce sont de longs trajets, souvent depuis la banlieue.`,
+ 'Le voyageur du quotidien':`Tu n’as pas de grande manie (pas de nuit, de très tôt ou d’une seule ligne) : tu utilises le réseau régulièrement et sans te poser de questions.`};
+ d.pdesc=D[d.persona[0]]||''}
  const q=d.sts&&d.sts[0]?d.sts[0][0]:null;
  if(q){const qk=wk(q),lc={},hr=Array(24).fill(0);let fi=null,la=null;
   d.R.forEach(x=>{if(!(x.p||[]).some(s=>wk(s)==qk))return;legsOf(x).forEach(g=>{const p=(g.p&&g.p.length?g.p:x.p)||[];if(p.some(s=>wk(s)==qk))c1(lc,g.l)});hr[new Date(x.t).getHours()]++;if(!fi||x.t<fi)fi=x.t;if(!la||x.t>la)la=x.t});
@@ -3174,20 +3189,29 @@ wrapData=function(y,m){const d=_w2wd(y,m);if(!d)return d;
  return d};
 
 // ----- données carte -----
-function w2Map(d){if(d._mp)return d._mp;const pts={},segs={},gp=n=>{const k=wk(n);if(pts[k])return pts[k];const g=gk(k);if(!g)return null;return pts[k]={k,n,la:g[0],lo:g[1],c:0}};
- d.R.forEach(x=>legsOf(x).forEach(g=>{const l=line(g.l),col=l?l[1]:'#888',p=(g.p&&g.p.length?g.p:x.p)||[];let prev=null;
-  p.forEach(s=>{const a=gp(s);if(a)a.c++;if(a&&prev&&a!==prev){const key=a.k<prev.k?a.k+'|'+prev.k:prev.k+'|'+a.k,e=segs[key]||(segs[key]={a:prev,b:a,c:col,n:0});e.n++}prev=a})}));
+let W2BR=null;const W2VC={};
+function w2Br(){if(W2BR)return W2BR;const o=[];L.forEach(l=>{if(l[2]!='Métro'&&l[2]!='RER'&&l[2]!='Tram')return;vars(l).forEach(br=>{const pts=br.map(n=>{const g=gk(wk(n));return g?{n,g}:null}).filter(Boolean);if(pts.length>1)o.push(pts)})});return W2BR=o}
+function w2ViaLL(A,B){const key=A.map(v=>v.toFixed(4))+'|'+B.map(v=>v.toFixed(4));if(key in W2VC)return W2VC[key];const D=w2hav(A[0],A[1],B[0],B[1]);let best=null;
+ if(D>2.2)w2Br().forEach(br=>{let ia=-1,da=.8,ib=-1,db=.8;br.forEach((s,i)=>{const x=w2hav(A[0],A[1],s.g[0],s.g[1]),y=w2hav(B[0],B[1],s.g[0],s.g[1]);if(x<da){da=x;ia=i}if(y<db){db=y;ib=i}});if(ia<0||ib<0||ia==ib)return;const sl=br.slice(Math.min(ia,ib),Math.max(ia,ib)+1);if(ia>ib)sl.reverse();let len=w2hav(A[0],A[1],sl[0].g[0],sl[0].g[1])+w2hav(B[0],B[1],sl[sl.length-1].g[0],sl[sl.length-1].g[1]);for(let i=1;i<sl.length;i++)len+=w2hav(sl[i-1].g[0],sl[i-1].g[1],sl[i].g[0],sl[i].g[1]);if(len>D*1.6)return;if(!best||len<best.len)best={len,sl}});
+ return W2VC[key]=best?best.sl.map(s=>s.g).filter(g=>w2hav(g[0],g[1],A[0],A[1])>.15&&w2hav(g[0],g[1],B[0],B[1])>.15):[]}
+let W2PAR=null;
+function w2Paris(){if(W2PAR)return W2PAR;const N=['Porte de Clignancourt','Porte de la Chapelle','Porte de la Villette','Porte de Pantin','Porte des Lilas','Porte de Bagnolet','Porte de Montreuil','Porte de Vincennes','Porte Dorée','Porte de Charenton','Porte d’Ivry','Porte de Choisy','Porte d’Italie','Porte d’Orléans','Porte de Châtillon','Porte de Vanves','Porte de Versailles','Balard','Porte de Saint-Cloud','Porte d’Auteuil','Porte Dauphine','Neuilly–Porte Maillot','Porte de Champerret','Porte de Clichy','Porte de Saint-Ouen'],v=[];N.forEach(n=>{const g=gk(wk(n));if(g)v.push(g)});if(v.length<8)return W2PAR=[];const c=[48.8566,2.3522];v.sort((a,b)=>Math.atan2(a[0]-c[0],(a[1]-c[1])*.66)-Math.atan2(b[0]-c[0],(b[1]-c[1])*.66));return W2PAR=v.map(q=>[c[0]+(q[0]-c[0])*1.03,c[1]+(q[1]-c[1])*1.03])}
+function w2SeineLL(){const v=seine();if(v.length<3)return[];const a=v[0],b=v[v.length-1],e0=[a[0]-(v[1][0]-a[0])*.8,a[1]-(v[1][1]-a[1])*.8],e1=[b[0]+(b[0]-v[v.length-2][0])*.8,b[1]+(b[1]-v[v.length-2][1])*.8];return[e0,...v,e1]}
+function w2Map(d){if(d._mp)return d._mp;const pts={},segs={},gp=n=>{const k=wk(n);if(pts[k])return pts[k];const g=gk(k);if(!g)return null;return pts[k]={k,n,la:g[0],lo:g[1],c:0}},vp=g=>{const k='v'+g[0].toFixed(4)+','+g[1].toFixed(4);return pts[k]||(pts[k]={k,n:'',la:g[0],lo:g[1],c:0,v:1})},
+ ad=(prev,a,col)=>{const key=a.k<prev.k?a.k+'|'+prev.k:prev.k+'|'+a.k,e=segs[key]||(segs[key]={a:prev,b:a,c:col,n:0});e.n++};
+ d.R.forEach(x=>legsOf(x).forEach(g=>{const l=line(g.l),col=l?l[1]:'#888',rail=l&&l[2]!='Métro'&&l[2]!='Tram',p=(g.p&&g.p.length?g.p:x.p)||[];let prev=null;
+  p.forEach(s=>{const a=gp(s);if(a)a.c++;if(a&&prev&&a!==prev){let q=prev;if(rail)w2ViaLL([prev.la,prev.lo],[a.la,a.lo]).forEach(g2=>{const v=vp(g2);if(v!==q){ad(q,v,col);q=v}});ad(q,a,col)}prev=a})}));
  return d._mp={pts:Object.values(pts),segs:Object.values(segs)}}
 function w2Fit(mp,W,H,pad){const cl=W2C,P0=mp.pts;if(!P0.length)return{pts:[],segs:[]};const P=P0.map(p=>({...p,X:p.lo*cl,Y:-p.la}));
- const xs=P.map(p=>p.X).sort((a,b)=>a-b),ys=P.map(p=>p.Y).sort((a,b)=>a-b),n=P.length,q=n>=30?Math.floor(n*.04):0;
- let x0=xs[q],x1=xs[n-1-q],y0=ys[q],y1=ys[n-1-q];const mx=(x1-x0)*.06+1e-4,my=(y1-y0)*.06+1e-4;x0-=mx;x1+=mx;y0-=my;y1+=my;
+ const R0=P.filter(p=>!p.v),xs=R0.map(p=>p.X).sort((a,b)=>a-b),ys=R0.map(p=>p.Y).sort((a,b)=>a-b),n=R0.length,q=n>=30?Math.floor(n*.04):0;
+ let x0=xs[q],x1=xs[n-1-q],y0=ys[q],y1=ys[n-1-q];P.filter(p=>p.v==2).forEach(p=>{x0=Math.min(x0,p.X);x1=Math.max(x1,p.X);y0=Math.min(y0,p.Y);y1=Math.max(y1,p.Y)});const mx=(x1-x0)*.06+1e-4,my=(y1-y0)*.06+1e-4;x0-=mx;x1+=mx;y0-=my;y1+=my;
  const w=x1-x0,h=y1-y0,s=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*s)/2,oy=(H-h*s)/2,m={};
- P.forEach(p=>{p.x=ox+(p.X-x0)*s;p.y=oy+(p.Y-y0)*s;m[p.k]=p});return{pts:P,segs:mp.segs.map(e=>({...e,a:m[e.a.k],b:m[e.b.k]}))}}
+ P.forEach(p=>{p.x=ox+(p.X-x0)*s;p.y=oy+(p.Y-y0)*s;m[p.k]=p});return{pts:P,tr:{s,ox,oy,x0,y0},segs:mp.segs.map(e=>({...e,a:m[e.a.k],b:m[e.b.k]}))}}
 let W2NET=null;
 function w2CR(p,n){if(p.length<3)return p;const o=[p[0]],g=i=>p[Math.max(0,Math.min(p.length-1,i))];for(let i=0;i<p.length-1;i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)))}}return o}
 function w2Net(){if(W2NET)return W2NET;const out=[];L.forEach(l=>{if(l[2]!='Métro'&&l[2]!='RER')return;vars(l).forEach(br=>{const pts=br.map(w2st).filter(Boolean);if(pts.length>1)out.push({l:l[0],c:l[1],m:l[2],d:'M'+w2CR(pts,3).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')})})});return W2NET=out}
 const W2CITE=[[48.8574,2.3397],[48.8570,2.3420],[48.8568,2.3446],[48.8566,2.3470],[48.8560,2.3490],[48.8550,2.3508],[48.8540,2.3524],[48.8528,2.3534],[48.8519,2.3524],[48.8523,2.3504],[48.8530,2.3486],[48.8537,2.3466],[48.8542,2.3446],[48.8550,2.3426],[48.8560,2.3409],[48.8568,2.3399]];
-function w2Cite(){let p=W2CITE.map(q=>w2xy(q[0],q[1]));const v=seine().map(q=>w2xy(q[0],q[1])),cx=p.reduce((t,q)=>t+q[0],0)/p.length,cy=p.reduce((t,q)=>t+q[1],0)/p.length;let best=null,bd=1e9;for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],dx=b[0]-a[0],dy=b[1]-a[1],t=w2cl(((cx-a[0])*dx+(cy-a[1])*dy)/(dx*dx+dy*dy||1),0,1),q=[a[0]+dx*t,a[1]+dy*t],dd=Math.hypot(q[0]-cx,q[1]-cy);if(dd<bd){bd=dd;best=q}}if(best)p=p.map(q=>[q[0]+best[0]-cx,q[1]+best[1]-cy]);const n=p.length,c=w2CR([p[n-1],...p,p[0],p[1]],5).slice(5,5*(n+1)+1);return 'M'+c.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z'}
+function w2Cite(){let p=W2CITE.map(q=>w2xy(q[0],q[1]));{const mx=p.reduce((t,q)=>t+q[0],0)/p.length,my=p.reduce((t,q)=>t+q[1],0)/p.length;p=p.map(q=>[mx+(q[0]-mx)*.62,my+(q[1]-my)*.5])}const v=seine().map(q=>w2xy(q[0],q[1])),cx=p.reduce((t,q)=>t+q[0],0)/p.length,cy=p.reduce((t,q)=>t+q[1],0)/p.length;let best=null,bd=1e9;for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],dx=b[0]-a[0],dy=b[1]-a[1],t=w2cl(((cx-a[0])*dx+(cy-a[1])*dy)/(dx*dx+dy*dy||1),0,1),q=[a[0]+dx*t,a[1]+dy*t],dd=Math.hypot(q[0]-cx,q[1]-cy);if(dd<bd){bd=dd;best=q}}if(best)p=p.map(q=>[q[0]+best[0]-cx,q[1]+best[1]-cy]);const n=p.length,c=w2CR([p[n-1],...p,p[0],p[1]],5).slice(5,5*(n+1)+1);return 'M'+c.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z'}
 function w2Seine(){const v=seine().map(p=>w2xy(p[0],p[1]));if(v.length<3)return'';const a=v[0],b=v[v.length-1],e0=[a[0]-(v[1][0]-a[0])*.8,a[1]-(v[1][1]-a[1])*.8],e1=[b[0]+(b[0]-v[v.length-2][0])*.8,b[1]+(b[1]-v[v.length-2][1])*.8],P=[e0,...v,e1];
  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}return d}
 function w2Part(pts,f){if(f<=0)return'';if(f>=1)return pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');let tot=0;const ls=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ls.push(l);tot+=l}
@@ -3238,7 +3262,7 @@ function w2ZoomQG(z){const Z=W2Z;if(!Z)return;const svg=z.querySelector('svg'),A
   const s=p>.92?Z.q.n:p>.35?'Direction '+Z.q.n+'…':'Paris';if(s!==last){last=s;if(cap)cap.textContent=s}},5200)}
 
 // ----- slide carte : exploration -----
-function w2TourSlide(d,P){const mp=w2Fit(w2Map(d),340,340,16);if(!mp.pts.length)return null;const sg=mp.segs.slice().sort((a,b)=>b.n-a.n).slice(0,900),mxs=Math.max(1,...sg.map(s=>s.n)),tp=mp.pts.slice().sort((a,b)=>b.c-a.c),mxp=Math.max(1,tp[0].c);
+function w2TourSlide(d,P){const mp=w2Fit(w2Map(d),340,340,16);if(!mp.pts.length)return null;const sg=mp.segs.slice().sort((a,b)=>b.n-a.n).slice(0,900),mxs=Math.max(1,...sg.map(s=>s.n)),tp=mp.pts.filter(p=>!p.v).sort((a,b)=>b.c-a.c),mxp=Math.max(1,tp[0].c);
  window.W2T={sg,tp:tp.slice(0,260),mxp,top:tp.slice(0,3)};
  const ls=sg.map(s=>`<line class="wtl" x1="${s.a.x.toFixed(1)}" y1="${s.a.y.toFixed(1)}" x2="${s.a.x.toFixed(1)}" y2="${s.a.y.toFixed(1)}" stroke="${w2vc(s.c)}" style="stroke-width:${(.9+s.n/mxs*1.5).toFixed(1)}px"/>`).join(''),
  ds=W2T.tp.map(p=>`<path class="wtd" d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}l.01 0" style="stroke-width:${(2+Math.sqrt(p.c/mxp)*3).toFixed(1)}px"/>`).join('');
@@ -3277,7 +3301,7 @@ function w2France(z){const d=WS.d,R=Math.max(1,d.km),svg=z.querySelector('svg'),
  w2Run(t=>{const p=w2ez(w2cl((t-500)/4000,0,1)),r=R*p;rc.setAttribute('r',(r*sc).toFixed(2));cs.forEach(c=>c.classList.toggle('on',+c.dataset.k<=r));if(cap)cap.textContent=p>0&&p<1?Math.round(r).toLocaleString('fr-FR')+' km':'Depuis Paris · '+Math.round(R).toLocaleString('fr-FR')+' km'},4800)}
 
 // ----- slide rayon d'action autour de Paris -----
-function w2RadData(d){if(d._rd)return d._rd;const C=[48.8584,2.3470],mp=w2Map(d),arr=mp.pts.map(p=>({n:p.n,la:p.la,lo:p.lo,k:w2hav(C[0],C[1],p.la,p.lo)})).sort((a,b)=>a.k-b.k);if(!arr.length)return d._rd=null;
+function w2RadData(d){if(d._rd)return d._rd;const C=[48.8584,2.3470],mp=w2Map(d),arr=mp.pts.filter(p=>!p.v).map(p=>({n:p.n,la:p.la,lo:p.lo,k:w2hav(C[0],C[1],p.la,p.lo)})).sort((a,b)=>a.k-b.k);if(!arr.length)return d._rd=null;
  return d._rd={C,arr,far:arr[arr.length-1],p90:arr[Math.min(arr.length-1,Math.floor(arr.length*.9))].k,med:arr[Math.floor(arr.length/2)].k}}
 function w2RadSlide(d,P){const r=w2RadData(d);if(!r||r.arr.length<3)return null;
  return [[P.sky[0],P.sky[1],P.sky[2]],wsh('width:84vw;height:84vw;left:-30vw;top:-20vw;background:var(--b2);border-radius:50%;opacity:.5')+
@@ -3296,16 +3320,12 @@ function w2Rad(z){const d=WS.d,r=w2RadData(d);if(!r)return;const svg=z.querySele
   if(cap)cap.textContent=q>.99?'📍 '+r.far.n+' · '+Math.round(r.far.k)+' km':p<1?'Autour de Châtelet':'90 % de tes stations'},5200)}
 
 // ----- slides détail de trajet -----
-function w2RouteSVG(x){const pts=[],legs=legsOf(x).map(g=>{const l=line(g.l),p=((g.p&&g.p.length?g.p:x.p)||[]).map(w2st).filter(Boolean);p.forEach(q=>pts.push(q));return{c:l?l[1]:'#888',p}});if(pts.length<2)return'';
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
- const W=340,H=210,pad=30,w=Math.max(6,x1-x0),h=Math.max(6,y1-y0),s=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*s)/2-x0*s+0,oy=(H-h*s)/2-y0*s,T=p=>[p[0]*s+ox,p[1]*s+oy];
- const net=w2Net().map(n=>`<path d="${n.d}"/>`).join(''),f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
- const cs=legs.map(g=>`<polyline points="${g.p.map(T).map(f).join(' ')}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>`).join('');
- const ps=legs.map((g,i)=>`<polyline class="wseg2" pathLength="1" fill="none" stroke="${w2vc(g.c)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="--k:${.5+i*.45}s" points="${g.p.map(T).map(f).join(' ')}"/>`).join('');
- const dots=legs.map(g=>g.p.map(T).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.3" fill="#0b0b12"/>`).join('')).join('');
- const a=T(pts[0]),b=T(pts[pts.length-1]),pr=T([0,0]),lab=(p,t,bold)=>{const right=p[0]<W/2;return `<text x="${(p[0]+(right?11:-11)).toFixed(1)}" y="${(p[1]+(p[1]<H/2?20:-12)).toFixed(1)}" text-anchor="${right?'start':'end'}" class="rlb${bold?' b':''}">${esc(t.length>17?t.slice(0,16)+'…':t)}</text>`};
- const cx=((x0+x1)/2),cy=((y0+y1)/2),ins=`<g transform="translate(${W-84} 8)"><rect width="76" height="64" rx="12" fill="#0b0b12" fill-opacity=".85" stroke="#fff" stroke-opacity=".25"/><g transform="translate(38 32) scale(.17)"><g class="znet">${net}</g><path class="zsn" d="${w2Seine()}" style="stroke-width:6"/></g><circle cx="${(38+cx*.17).toFixed(1)}" cy="${(32+cy*.17).toFixed(1)}" r="3.4" fill="#FFC862" stroke="#fff"/><text x="8" y="14" class="rlb s">PARIS</text></g>`;
- return `<svg viewBox="0 0 ${W} ${H}" class="wrt"><defs><clipPath id="rtc"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs><g clip-path="url(#rtc)"><g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${s.toFixed(3)})"><path class="zsn" d="${w2Seine()}"/><g class="znet rn">${net}</g></g>${pr[0]>0&&pr[0]<W&&pr[1]>0&&pr[1]<H?`<text x="${pr[0].toFixed(1)}" y="${pr[1].toFixed(1)}" text-anchor="middle" class="rlb s" style="opacity:.55">PARIS</text>`:''}${cs}${ps}${dots}<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="8" fill="#6BFF8A" stroke="#fff" stroke-width="3"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="8" fill="#FF4D6D" stroke="#fff" stroke-width="3"/>${lab(a,x.a,1)}${lab(b,x.b,1)}${ins}</g></svg>`}
+function w2RouteSVG(x){const lg=legsOf(x);if(!lg.length)return'';const nmx=t=>esc(String(t||''));let h='<div class="wrd">';
+ lg.forEach((g,i)=>{const l=line(g.l),c=w2vc(l?l[1]:'#888'),p=(g.p&&g.p.length?g.p:(lg.length==1?x.p:[]))||[],n=Math.max(1,p.length-1),k=Math.min(6,Math.max(0,n-1)),a=g.a||p[0],b=g.b||p[p.length-1];
+  if(i==0)h+=`<div class="wst" style="--c:${c}"><s></s><b>${nmx(a)}</b></div>`;
+  h+=`<div class="wlg" style="--c:${c};--k:${.3+i*.5}s"><u>${'<i></i>'.repeat(k)}</u><div>${lgl(g.l)}<em>${n} arrêt${n>1?'s':''}</em></div></div>`;
+  h+=`<div class="wst${i<lg.length-1?' t':''}" style="--c:${c}"><s></s><b>${nmx(b)}${i<lg.length-1?'<small>correspondance</small>':''}</b></div>`});
+ return h+'</div>'}
 function w2TripSlide(P,pal,tag,emo,x,lead){const lg=legsOf(x),s=dur(x),km=kmOf(x),st=Math.max(0,(x.p||[]).length-1),ch=lg.length-1,sp=s>0?km/(s/3600):0,tile=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
  const co=(x.co||[]).map(c=>c.n).filter(Boolean);
  return [[pal[0],pal[1],pal[2]],wsh('width:80vw;height:80vw;right:-30vw;top:-22vw;background:var(--b2);border-radius:50%;opacity:.7')+
@@ -3355,9 +3375,17 @@ function wrapCanvas(d){const W=1080,H=1920,cv=document.createElement('canvas');c
  card=(a,b,w,h,r)=>{x.fillStyle=T.card;rr(x,a,b,w,h,r||40);x.fill()},
  persona=y=>{x.fillStyle=T.pill;rr(x,70,y,940,112,56);x.fill();x.fillStyle=T.pt;x.textAlign='center';x.font='900 50px '+F;x.fillText(d.persona[1]+' '+d.persona[0],W/2,y+75);x.textAlign='left'},
  link=y=>{x.font='800 38px '+F;const t=(ME&&ME.pseudo?ME.pseudo+' · ':'')+'metrowrapped.github.io',w=Math.min(960,x.measureText(t).width+90);x.fillStyle=T.tx;rr(x,W/2-w/2,y,w,80,40);x.fill();x.fillStyle=T.bg[0];x.textAlign='center';x.fillText(t,W/2,y+54);x.textAlign='left'},
- drawMap=(X,Y,w,h,pad,clip)=>{try{const mp=w2Fit(w2Map(d),w,h,pad);if(!mp.pts.length)return;x.save();if(clip){rr(x,X,Y,w,h,clip);x.clip()}x.lineCap='round';const sg=mp.segs.slice().sort((a,b)=>a.n-b.n),mxs=Math.max(1,...sg.map(s=>s.n));
-  sg.forEach(s=>{x.strokeStyle=w2vc(s.c);x.globalAlpha=.92;x.lineWidth=1.5+s.n/mxs*2.4;x.beginPath();x.moveTo(X+s.a.x,Y+s.a.y);x.lineTo(X+s.b.x,Y+s.b.y);x.stroke()});x.globalAlpha=1;
-  const tp=mp.pts.slice().sort((a,b)=>b.c-a.c),mxp=Math.max(1,tp[0].c);tp.slice(0,260).forEach(p=>{x.fillStyle='#fff';C(X+p.x,Y+p.y,1.5+Math.sqrt(p.c/mxp)*3.4)});
+ drawMap=(X,Y,w,h,pad,clip)=>{try{const base=w2Map(d);if(!base.pts.length)return;const par=w2Paris(),se=w2SeineLL(),ext=par.map((q,i)=>({k:'P'+i,n:'',la:q[0],lo:q[1],c:0,v:2})).concat(se.map((q,i)=>({k:'S'+i,n:'',la:q[0],lo:q[1],c:0,v:3})));
+  const mp=w2Fit({pts:base.pts.concat(ext),segs:base.segs},w,h,pad);x.save();if(clip){rr(x,X,Y,w,h,clip);x.clip()}x.lineCap='round';x.lineJoin='round';
+  const tr=mp.tr,PP=mp.pts.filter(p=>p.v==2),SS=mp.pts.filter(p=>p.v==3);
+  if(PP.length>7){x.beginPath();PP.forEach((p,i)=>i?x.lineTo(X+p.x,Y+p.y):x.moveTo(X+p.x,Y+p.y));x.closePath();x.fillStyle='rgba(255,255,255,.07)';x.fill()}
+  if(tr){x.save();x.translate(X+tr.ox+(2.35*W2C-tr.x0)*tr.s,Y+tr.oy+(-48.86-tr.y0)*tr.s);x.scale(tr.s/1000,tr.s/1000);x.lineWidth=1.6*1000/tr.s;x.strokeStyle='#fff';x.globalAlpha=.11;w2Net().forEach(n=>x.stroke(n.p2||(n.p2=new Path2D(n.d))));x.restore()}
+  if(SS.length>2){const c=w2CR(SS.map(p=>[X+p.x,Y+p.y]),6);x.beginPath();c.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle='#4a86d8';x.globalAlpha=.55;x.lineWidth=Math.max(6,w*.011);x.stroke();x.globalAlpha=1}
+  if(PP.length>7){x.beginPath();PP.forEach((p,i)=>i?x.lineTo(X+p.x,Y+p.y):x.moveTo(X+p.x,Y+p.y));x.closePath();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=3;x.setLineDash([16,12]);x.stroke();x.setLineDash([]);
+   const ty=Math.min(...PP.map(p=>p.y)),cx=PP.reduce((t,p)=>t+p.x,0)/PP.length;x.fillStyle='rgba(255,255,255,.7)';x.font='900 30px '+F;x.textAlign='center';x.fillText('P A R I S',X+cx,Math.max(Y+44,Y+ty-16));x.textAlign='left'}
+  const sg=mp.segs.slice().sort((a,b)=>a.n-b.n),mxs=Math.max(1,...sg.map(s=>s.n));
+  sg.forEach(s=>{x.strokeStyle=w2vc(s.c);x.globalAlpha=.95;x.lineWidth=1.5+s.n/mxs*2.4;x.beginPath();x.moveTo(X+s.a.x,Y+s.a.y);x.lineTo(X+s.b.x,Y+s.b.y);x.stroke()});x.globalAlpha=1;
+  const tp=mp.pts.filter(p=>!p.v).sort((a,b)=>b.c-a.c),mxp=Math.max(1,tp[0].c);tp.slice(0,260).forEach(p=>{x.fillStyle='#fff';C(X+p.x,Y+p.y,1.5+Math.sqrt(p.c/mxp)*3.4)});
   x.restore()}catch(e){}},
  title=()=>{x.textAlign='left';x.fillStyle=T.tx;x.font='900 104px '+F;x.fillText('METRO',70,160);x.fillStyle=T.ac;x.fillText('WRAPPED',70,262);x.fillStyle=T.tx;x.font='800 50px '+F;x.fillText(per.toUpperCase(),72,334)},
  stat3=y=>{[[String(d.n),'trajets'],[fmtH(d.m),'en transport'],[Math.round(d.km).toLocaleString('fr-FR')+' km','parcourus']].forEach((c,i)=>{const cx=70+i*320;card(cx,y,300,150,34);x.fillStyle=T.tx;x.font='900 '+(c[0].length>7?46:60)+'px '+F;x.fillText(c[0],cx+26,y+76);x.globalAlpha=.7;x.font='700 30px '+F;x.fillText(c[1],cx+26,y+124);x.globalAlpha=1})},
@@ -3434,9 +3462,6 @@ function wrapSlides(d){const mo=!!d.mo,P=WPAL,sl=[],u=d.u,L5=(u.bl||[]).slice(0,
   `<div class="wc"><div class="wtag wa" style="--d:0s">Entrées & sorties</div><div class="wh1 sm wa" style="--d:.15s">Où tu entres,<br>où tu sors</div><div class="wud">${ud(d.ups,'⬆️','Tu montes surtout à',.4)}${ud(d.dns,'⬇️','Tu descends surtout à',.7)}</div>${d.fet?`<div class="wfet wa" style="--d:1.5s"><span>🔁 Ton trajet fétiche · ${d.fet[1]} fois</span><b>${w2n(d.fet[0].split('→')[0])} → ${w2n(d.fet[0].split('→')[1])}</b></div>`:`<div class="wlead wa" style="--d:1.5s"><b>${d.nUp}</b> gare${d.nUp>1?'s':''} de départ, <b>${d.nDn}</b> d’arrivée.</div>`}</div>`,8200]);
  // 8 QG (zoom) + 9 scène 3D
  const qg=w2QGSlide(d,P,nm);if(qg)sl.push(qg);
- if(d.qd){const tl=L5[0],ln=tl?line(tl[0]):null,col=ln?ln[1]:'#00855A';
-  sl.push([[P.black[0],'#1a1033','#fff'],wsh('width:70vw;height:70vw;right:-24vw;top:-20vw;background:'+col+';border-radius:50%;opacity:.35')+
-   `<div class="wc" style="text-align:center"><div class="wtag wa" style="--d:0s">Ton métro</div>${w2Scene3D(col,tl?tl[0]:'M',d.qd.n)}<div class="wh1 sm wa" style="--d:.6s;text-align:left;margin-top:14px">${tl?nm(tl[0]):'Ta ligne'}<br>en gare de ${w2n(d.qd.n)}</div><div class="wlead wa" style="--d:1s;text-align:left">Ta ligne n°1 : <b>${tl?tl[1]:0}</b> trajets.<br>Ta gare n°1 : <b>${d.qd.cnt}</b> passages.</div></div>`,7500])}
  // 10 carte
  const tour=w2TourSlide(d,P);if(tour)sl.push(tour);
  // 11 rayon d'action
@@ -3444,9 +3469,9 @@ function wrapSlides(d){const mo=!!d.mo,P=WPAL,sl=[],u=d.u,L5=(u.bl||[]).slice(0,
  // 12 distance / France
  sl.push(w2FranceSlide(d,P));
  // 13 rythme
- const mx=Math.max(1,...d.hours),md=Math.max(1,...u.dow),part=d.hmax<12?'matin':d.hmax<18?'après-midi':'soir';
+ const mx=Math.max(1,...d.hours),md=Math.max(1,...u.dow),part=d.hmax<5?'de la nuit':d.hmax<12?'du matin':d.hmax<18?'de l’après-midi':d.hmax<22?'du soir':'de la nuit';
  sl.push([[P.green[0],P.green[1],P.green[2]],wsh('width:60vw;height:60vw;right:-20vw;top:-16vw;background:#BAF14D;border-radius:50%')+
-  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton rythme</div><div class="wh1 sm wa" style="--d:.15s">Tu es plutôt<br>du ${part}</div><div class="whours wa" style="--d:.5s">${d.hours.map((h,i)=>`<div><i class="${i==d.hmax?'pk':''}" style="--h:${h/mx*100}%;animation-delay:${.6+i*.03}s"></i><span>${i%6==0?i+'h':''}</span></div>`).join('')}</div><div class="wdow wa" style="--d:1s">${['L','M','M','J','V','S','D'].map((l,i)=>`<div><i class="${i==d.dw?'pk':''}" style="--h:${u.dow[i]/md*100}%;animation-delay:${1.1+i*.06}s"></i><span>${l}</span></div>`).join('')}</div><div class="wlead wa" style="--d:1.6s">Ton heure de pointe : <b>${d.hmax} h</b>.<br>Ton jour : <b>${WDAYS[d.dw]}</b>.</div></div>`,7000]);
+  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton rythme</div><div class="wh1 sm wa" style="--d:.15s">Tu es plutôt<br>${part}</div><div class="whours wa" style="--d:.5s">${d.hours.map((h,i)=>`<div><i class="${i==d.hmax?'pk':''}" style="--h:${h/mx*100}%;animation-delay:${.6+i*.03}s"></i><span>${i%6==0?i+'h':''}</span></div>`).join('')}</div><div class="wdow wa" style="--d:1s">${['L','M','M','J','V','S','D'].map((l,i)=>`<div><i class="${i==d.dw?'pk':''}" style="--h:${u.dow[i]/md*100}%;animation-delay:${1.1+i*.06}s"></i><span>${l}</span></div>`).join('')}</div><div class="wlead wa" style="--d:1.6s">Ton heure de pointe : <b>${d.hmax} h</b>.<br>Ton jour : <b>${WDAYS[d.dw]}</b>.</div></div>`,7000]);
  // 14 mois fort
  const mm=d.months,mmx=Math.max(1,...mm),bm=mm.indexOf(mmx);
  if(!mo&&mm.filter(v=>v>0).length>=2)sl.push([[P.sky[0],P.sky[1],P.sky[2]],wsh('width:76vw;height:76vw;left:-24vw;top:-18vw;background:var(--b2);border-radius:50%;opacity:.5')+
@@ -3468,7 +3493,7 @@ function wrapSlides(d){const mo=!!d.mo,P=WPAL,sl=[],u=d.u,L5=(u.bl||[]).slice(0,
   `<div class="wc"><div class="wtag wa" style="--d:0s">Badges</div><div class="wh1 giant wa" style="--d:.2s;color:var(--b2)"><i data-n="${d.nb.length}">0</i></div><div class="wh2 wa" style="--d:.5s">badge${d.nb.length>1?'s':''} débloqué${d.nb.length>1?'s':''}</div><div class="wbdg wa" style="--d:.8s">${d.nb.slice(0,15).map((id,i)=>{const b=BADGES.find(x=>x.id==id);return b?`<span style="--i:${i}">${b.e}</span>`:''}).join('')}</div></div>`,5600]);
  // 21 persona
  sl.push([[P.sky[0],P.sky[1],P.sky[2]],wsh('width:84vw;height:84vw;right:-28vw;top:6vw;background:var(--b2);border-radius:50%;opacity:.28')+wsh('width:100vw;height:100vw;left:-40vw;bottom:-50vw;background:#F037A5;border-radius:50%;opacity:.9')+
-  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton profil métro</div><div class="wemo wa" style="--d:.25s">${d.persona[1]}</div><div class="wh1 sm wa" style="--d:.5s;${w2fs(d.persona[0],13)}">${esc(d.persona[0])}</div><div class="wlead wa" style="--d:.85s">${d.persona[2]}</div></div>`,6000]);
+  `<div class="wc"><div class="wtag wa" style="--d:0s">Ton profil métro</div><div class="wemo wa" style="--d:.25s">${d.persona[1]}</div><div class="wh1 sm wa" style="--d:.5s;${w2fs(d.persona[0],13)}">${esc(d.persona[0])}</div><div class="wlead wa" style="--d:.85s">${d.persona[2]}</div><div class="wpdsc wa" style="--d:1.2s">${esc(d.pdesc||'')}</div></div>`,8000]);
  // 22 carte à partager (aperçu + personnalisation)
  sl.push([[P.lime[0],P.lime[1],P.lime[2]],`<div class="wc wfull" style="align-items:center"><div class="wtag wa" style="--d:0s">Ta carte à partager</div><div class="wprev wa" data-w2="prev" data-wsave="1" style="--d:.15s"><img id="wpv" alt="Ta carte Metro Wrapped"></div><div class="wcz wa" style="--d:.3s"><div class="wsw">${W2TH.map((t,k)=>`<button data-wth="${k}" aria-label="${t.n}" class="${k==W2CZ.th?'on':''}" style="--a:${t.bg[0]};--b:${t.bg[1]}"></button>`).join('')}</div><div class="wly">${W2LY.map((n,k)=>`<button data-wly="${k}" class="${k==W2CZ.ly?'on':''}">${n}</button>`).join('')}</div></div><div class="wact2 wa" style="--d:.45s"><button class="go" data-wshare="1">📤 Partager</button><button class="alt" data-wsave="1">⬇️ Enregistrer</button><button class="rp" data-wrep="1">↺ Revoir</button></div></div>`,0]);
  sl.forEach((s,i)=>{s[1]='<div class="wdc">'+w2Deco(i)+'</div>'+s[1]});
