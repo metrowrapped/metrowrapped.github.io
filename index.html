@@ -1136,7 +1136,7 @@ const R=per>=2000?T.filter(x=>new Date(x.t).getFullYear()==per):T.filter(x=>x.t>
 
 // ---------- Profil ----------
 function meHTML(){return `<div class="card pf"><div class="av big" id="meav" data-pick="1">${avInner(ME.pseudo,ME.avatar)}</div><div><h2>${esc(ME.pseudo)}${rkI(ME.id)}</h2><span class="mut">${esc(ME.email)}</span>${ME.bio?`<p class="bio">${esc(ME.bio)}</p>`:''}<div class="avbtns"><button class="mini" data-pick="1">📷 Photo de profil</button>${ME.avatar?'<button class="mini" data-rmav="1">Retirer</button>':''}</div></div></div><input id="avf" type="file" accept="image/*" hidden>${badgesCard(badgeIds(T),true,bcounts(T))}
-<div class="card" style="--i:1"><h2>Réglages</h2>${acc('p','✏️','Modifier mon profil',pform('e',ME)+'<p class="err" id="merr"></p><button class="go" data-saveme="1">Enregistrer</button>')}${acc('t','🎨','Couleur et apparence',themeCard())}${acc('n','🔔','Notifications',pushCardHTML())}${acc('l','🏆','Classement général',lbSettingInner())}${acc('h','📳','Vibrations',hapInner())}</div>
+<div class="card" style="--i:1"><h2>Réglages</h2>${acc('p','✏️','Modifier mon profil',pform('e',ME)+'<p class="err" id="merr"></p><button class="go" data-saveme="1">Enregistrer</button>')}${acc('t','🎨','Couleur et apparence',themeCard())}${acc('n','🔔','Notifications',pushCardHTML())}${acc('l','🏆','Classement général',lbSettingInner())}${acc('h','📳','Vibrations',hapInner())}${ME&&ME.id==ADMIN_UID?acc('ad','🛡️','Admin · inscrits',adminInner()):''}</div>
 <div class="card" style="--i:4"><button class="alt" data-logout="1">Se déconnecter</button><p class="mut sm">Tes trajets et ton profil sont sauvegardés en ligne. Tu les retrouves sur tes autres appareils.</p></div>`}
 function showMe(){favL=ME.line;G('meb').innerHTML=meHTML();feedLoad();pushCardFill()}
 async function saveMe(){const ps=G('ep').value.trim();if(ps.length<2){G('merr').textContent='Pseudo : 2 caractères minimum.';return}
@@ -2666,6 +2666,13 @@ function wrapAnn(){const n12=T.filter(x=>{const d=new Date(x.t);return d.getFull
  const now=new Date();if(now<new Date(2026,11,31))return;
  clearInterval(iv);try{localStorage.setItem(k,'1')}catch(_){}wrapAnn()}catch(_){}},2500)})();
 
+
+// ----- admin : derniers inscrits (visible seulement pour Patatou) -----
+const ADMIN_UID='ff354c41-d536-475c-b6a0-c6245e646079';let ADM=null,ADMERR='';
+function adminInner(){if(!ADM&&!ADMERR)adminLoad();const ago=s=>{const d=new Date(String(s).replace(' ','T')+'Z'),m=Math.round((Date.now()-d)/6e4);return m<1?'à l’instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'};
+ const body=ADMERR?`<p class="mut sm" style="margin:0">${esc(ADMERR)}</p>`:!ADM?'<p class="mut sm" style="margin:0">Chargement…</p>':`<p class="mut sm" style="margin:0 0 8px"><b>${ADM.total}</b> comptes au total</p>${ADM.users.map(u=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--bd)"><span><b>${esc(u.username)}</b><br><span class="mut sm">${u.trips} trajet${u.trips>1?'s':''}</span></span><span class="mut sm" style="text-align:right">${ago(u.created_at)}<br>${new Date(String(u.created_at).replace(' ','T')+'Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span></div>`).join('')}`;
+ return `<div id="admc">${body}</div>`}
+async function adminLoad(){try{const r=await api('/api/admin/users');if(r&&r.users){ADM=r;ADMERR=''}else ADMERR='Réponse inattendue : le Worker n’est peut-être pas à jour.'}catch(e){ADMERR='Impossible de charger (Worker long-rice-dd31 à mettre à jour ?).'}const c=document.getElementById('admc');if(c)c.outerHTML=adminInner()}
 // ----- vibrations (retour haptique) -----
 const HAPK='mw_hap',hapOn=()=>{try{return localStorage.getItem(HAPK)!=='0'}catch(e){return true}};
 let HSW=null;
