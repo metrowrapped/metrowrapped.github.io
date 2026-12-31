@@ -646,6 +646,7 @@ input.hpx{position:absolute!important;inset:0;width:100%!important;height:100%!i
 .pgf{margin-top:10px}.pgf summary{font-size:12px;color:var(--mut);cursor:pointer;margin-bottom:6px}.pgd{max-height:42vh;overflow:auto}
 
 input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.pvb,.pvb p,.pvb h3,.pvb h4{text-align:left}.agel{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:12px 0 4px;font-size:13px;line-height:1.35}.agel input{margin-top:2px;flex:none;width:18px;height:18px}.agel a{color:inherit;text-decoration:underline}.privl{margin:4px 0 8px;padding-left:18px}.privl li{margin:3px 0}.box h4{margin:14px 0 4px;font-size:14px}.box p{margin:4px 0}
 </style></head><body>
 <div id="bg"></div>
 <div id="auth" class="hide"></div>
@@ -1136,7 +1137,7 @@ const R=per>=2000?T.filter(x=>new Date(x.t).getFullYear()==per):T.filter(x=>x.t>
 
 // ---------- Profil ----------
 function meHTML(){return `<div class="card pf"><div class="av big" id="meav" data-pick="1">${avInner(ME.pseudo,ME.avatar)}</div><div><h2>${esc(ME.pseudo)}${rkI(ME.id)}</h2><span class="mut">${esc(ME.email)}</span>${ME.bio?`<p class="bio">${esc(ME.bio)}</p>`:''}<div class="avbtns"><button class="mini" data-pick="1">📷 Photo de profil</button>${ME.avatar?'<button class="mini" data-rmav="1">Retirer</button>':''}</div></div></div><input id="avf" type="file" accept="image/*" hidden>${badgesCard(badgeIds(T),true,bcounts(T))}
-<div class="card" style="--i:1"><h2>Réglages</h2>${acc('p','✏️','Modifier mon profil',pform('e',ME)+'<p class="err" id="merr"></p><button class="go" data-saveme="1">Enregistrer</button>')}${acc('t','🎨','Couleur et apparence',themeCard())}${acc('n','🔔','Notifications',pushCardHTML())}${acc('l','🏆','Classement général',lbSettingInner())}${acc('h','📳','Vibrations',hapInner())}${ME&&ME.id==ADMIN_UID?acc('ad','🛡️','Admin · inscrits',adminInner()):''}</div>
+<div class="card" style="--i:1"><h2>Réglages</h2>${acc('p','✏️','Modifier mon profil',pform('e',ME)+'<p class="err" id="merr"></p><button class="go" data-saveme="1">Enregistrer</button>')}${acc('t','🎨','Couleur et apparence',themeCard())}${acc('n','🔔','Notifications',pushCardHTML())}${acc('l','🏆','Classement général',lbSettingInner())}${acc('h','📳','Vibrations',hapInner())}${acc('v','🔒','Confidentialité et mes données',privInner())}${ME&&ME.id==ADMIN_UID?acc('ad','🛡️','Admin · inscrits',adminInner()):''}</div>
 <div class="card" style="--i:4"><button class="alt" data-logout="1">Se déconnecter</button><p class="mut sm">Tes trajets et ton profil sont sauvegardés en ligne. Tu les retrouves sur tes autres appareils.</p></div>`}
 function showMe(){favL=ME.line;G('meb').innerHTML=meHTML();feedLoad();pushCardFill()}
 async function saveMe(){const ps=G('ep').value.trim();if(ps.length<2){G('merr').textContent='Pseudo : 2 caractères minimum.';return}
@@ -2403,8 +2404,9 @@ function showAuth(message=''){ME=null;G('app').classList.add('hide');G('auth').c
 <div class="chips c2"><button data-am="reg" class="${reg?'on':''}">Créer un compte</button><button data-am="login" class="${reg?'':'on'}">J’ai déjà un compte</button></div>
 ${reg?pform('r',{pseudo:'',station:''}):'<label>Pseudo <span class="mut">(ou e-mail pour un ancien compte)</span></label><input id="em" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" placeholder="Ton pseudo">'}
 <label>Mot de passe</label><input id="pw" type="password" autocomplete="${reg?'new-password':'current-password'}" placeholder="6 caractères minimum">
+${reg?'<label class="agel"><input type="checkbox" id="agec"><span>J’ai 15 ans ou plus et j’accepte la <a href="#" data-priv="1">politique de confidentialité</a>.</span></label>':''}
 <p class="err" id="aerr">${esc(message)}</p><button class="go" data-auth="1">${reg?'Créer mon compte':'Se connecter'}</button></div>
-<p class="mut sm">Tes trajets sont synchronisés en ligne : retrouve-les sur tous tes appareils.</p></div>`}
+<p class="mut sm">Tes trajets sont synchronisés en ligne : retrouve-les sur tous tes appareils.<br><a href="#" data-priv="1" style="color:inherit">Confidentialité et contact</a></p></div>`}
 
 // ----- inscription / connexion avec un simple pseudo (pas d'e-mail demandé) -----
 const AUTH_DOMAIN='metrowrapped.github.io';
@@ -2412,6 +2414,7 @@ const pHex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,
 const pseudoMail=p=>'p'+pHex(String(p).trim().toLowerCase().normalize('NFC'))+'@'+AUTH_DOMAIN;
 async function doAuth(){const err=m=>{G('aerr').textContent=m},pw=G('pw').value;
  if(authMode=='reg'&&pw.length<6)return err('Mot de passe : 6 caractères minimum.');
+ if(authMode=='reg'&&!(G('agec')&&G('agec').checked))return err('Coche la case : tu dois avoir 15 ans ou plus et accepter la politique de confidentialité.');
  try{
   if(authMode=='reg'){
    const ps=G('rp').value.trim().replace(/\s+/g,' ');if(ps.length<2)return err('Pseudo : 2 caractères minimum.');
@@ -2673,6 +2676,34 @@ function adminInner(){if(!ADM&&!ADMERR)adminLoad();const ago=s=>{const d=new Dat
  const body=ADMERR?`<p class="mut sm" style="margin:0">${esc(ADMERR)}</p>`:!ADM?'<p class="mut sm" style="margin:0">Chargement…</p>':`<p class="mut sm" style="margin:0 0 8px"><b>${ADM.total}</b> comptes au total</p>${ADM.users.map(u=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--bd)"><span><b>${esc(u.username)}</b><br><span class="mut sm">${u.trips} trajet${u.trips>1?'s':''}</span></span><span class="mut sm" style="text-align:right">${ago(u.created_at)}<br>${new Date(String(u.created_at).replace(' ','T')+'Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span></div>`).join('')}`;
  return `<div id="admc">${body}</div>`}
 async function adminLoad(){try{const r=await api('/api/admin/users');if(r&&r.users){ADM=r;ADMERR=''}else ADMERR='Réponse inattendue : le Worker n’est peut-être pas à jour.'}catch(e){ADMERR='Impossible de charger (Worker long-rice-dd31 à mettre à jour ?).'}const c=document.getElementById('admc');if(c)c.outerHTML=adminInner()}
+
+// ----- confidentialité, export et suppression du compte (RGPD) -----
+const PRIV_MAIL='metrowrapped@proton.me';
+function privInner(){return `<p class="mut sm" style="margin:0 0 10px">Tes données t’appartiennent : lis comment elles sont utilisées, récupère-les ou supprime ton compte.</p><div style="display:grid;gap:8px"><button class="alt" data-priv="1">📄 Politique de confidentialité</button><button class="alt" data-expd="1">⬇️ Exporter mes données</button><button class="alt" data-delacc="1" style="color:#e5484d">🗑️ Supprimer mon compte et mes données</button></div><p class="mut sm" id="privmsg" style="margin:8px 0 0">Contact : ${PRIV_MAIL}</p>`}
+function showPrivacy(){G('modal').innerHTML=`<div class="box pvb" style="max-height:82vh;overflow:auto;max-width:460px"><h3 style="margin-top:0">Confidentialité</h3>
+<p class="mut sm">Metro Wrapped est un projet personnel, gratuit et sans but commercial. Contact : <b>${PRIV_MAIL}</b></p>
+<h4>Les données que nous gardons</h4><ul class="privl"><li>Ton pseudo, et ton mot de passe (stocké chiffré, personne ne peut le lire).</li><li>Ton e-mail, uniquement si tu as créé ton compte avec un e-mail avant.</li><li>Ton adresse IP, enregistrée à la connexion par notre prestataire d’authentification (journal technique).</li><li>Tes trajets : lignes, stations, heures, durée, distance, commentaires et personnes avec qui tu voyages.</li><li>Ta photo de profil, ta bio, ta ligne et ta station favorites, tes réglages.</li><li>Tes statistiques calculées : XP, badges, rang.</li><li>Tes amis et tes réactions.</li><li>Un abonnement aux notifications, seulement si tu les actives.</li></ul>
+<h4>Pourquoi</h4><p>Uniquement pour faire fonctionner l’application : enregistrer tes trajets, calculer tes stats et badges, les montrer à tes amis et, si tu l’as accepté, dans le classement. Pas de publicité, pas de revente, pas de traceur.</p>
+<h4>Qui voit quoi</h4><ul class="privl"><li>Tes amis voient les statistiques que tu choisis de partager et tes trajets commentés.</li><li>Le classement général montre seulement ton pseudo, ta photo, ton rang et ton XP, et seulement si tu as accepté d’y apparaître. Tu peux changer d’avis à tout moment dans Réglages.</li><li>Personne d’autre ne voit tes trajets, ton e-mail ou ton IP.</li></ul>
+<h4>Où sont les données</h4><p>Le site est hébergé par GitHub Pages, l’authentification par Supabase et l’API avec la base de données par Cloudflare. Ces prestataires peuvent traiter des données hors de l’Union européenne, avec leurs garanties contractuelles.</p>
+<h4>Combien de temps</h4><p>Tant que ton compte existe. Si tu le supprimes, tes données sont effacées tout de suite. Les journaux techniques des prestataires peuvent être gardés brièvement.</p>
+<h4>Tes droits</h4><p>Tu peux accéder à tes données, les corriger, les exporter et les supprimer. Tout se fait dans Réglages › Confidentialité et mes données, ou par e-mail à ${PRIV_MAIL}. Tu peux aussi saisir la CNIL (cnil.fr).</p>
+<h4>Âge minimum</h4><p>Il faut avoir 15 ans ou plus pour utiliser Metro Wrapped.</p>
+<h4>Stockage sur ton appareil</h4><p>L’application garde sur ton téléphone ta session et tes préférences. Ce ne sont pas des traceurs publicitaires.</p>
+<div class="b2" style="margin-top:14px"><button data-no="1">Fermer</button></div></div>`;G('modal').classList.remove('hide')}
+async function exportData(){const m=G('privmsg');try{if(m)m.textContent='Préparation…';const[me,trips,fr]=await Promise.all([api('/api/me'),api('/api/trips'),api('/api/friendships')]);
+ const blob=new Blob([JSON.stringify({exporte_le:new Date().toISOString(),profil:me,trajets:trips,amities:fr},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='metro-wrapped-mes-donnees.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(m)m.textContent='Export prêt : fichier metro-wrapped-mes-donnees.json'}catch(e){if(m)m.textContent='Export impossible : '+(e.message||'erreur')}}
+function delAccConfirm(){G('modal').innerHTML=`<div class="box pvb"><h3 style="margin-top:0">Supprimer mon compte ?</h3><p>Ton profil, tes trajets, tes amis, tes réactions et tes badges seront <b>effacés définitivement</b>. Impossible de revenir en arrière.</p><p class="mut sm">Tape <b>SUPPRIMER</b> pour confirmer.</p><input id="delc" autocomplete="off" autocapitalize="characters" placeholder="SUPPRIMER"><p class="err" id="delerr"></p><div class="b2"><button data-no="1">Annuler</button><button data-delgo="1" style="background:#e5484d;color:#fff">Supprimer</button></div></div>`;G('modal').classList.remove('hide')}
+async function delAccount(){const er=G('delerr'),v=(G('delc')||{}).value||'';if(v.trim().toUpperCase()!=='SUPPRIMER'){er.textContent='Tape SUPPRIMER pour confirmer.';return}
+ try{er.textContent='Suppression en cours…';const uid=ME&&ME.id;const r=await api('/api/account',{method:'DELETE'});if(!r||r.success!==true)throw new Error('Le serveur n’est pas encore à jour.');
+  const {error}=await sb.rpc('delete_my_account');if(error)throw error;
+  try{await sb.auth.signOut()}catch(_){}try{Object.keys(localStorage).filter(k=>uid&&k.includes(uid)).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('mwri_me')}catch(_){}
+  location.reload()}catch(e){er.textContent='Échec : '+(e.message||'erreur')+'. Écris-nous à '+PRIV_MAIL+' si ça persiste.'}}
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)return;let b;
+ if(b=e.target.closest('[data-priv]')){e.preventDefault();e.stopPropagation();showPrivacy();return}
+ if(b=e.target.closest('[data-expd]')){e.preventDefault();e.stopPropagation();exportData();return}
+ if(b=e.target.closest('[data-delacc]')){e.preventDefault();e.stopPropagation();delAccConfirm();return}
+ if(b=e.target.closest('[data-delgo]')){e.preventDefault();e.stopPropagation();delAccount();return}},true);
 // ----- vibrations (retour haptique) -----
 const HAPK='mw_hap',hapOn=()=>{try{return localStorage.getItem(HAPK)!=='0'}catch(e){return true}};
 let HSW=null;
