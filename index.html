@@ -2701,8 +2701,8 @@ let DBO=0;
 // toutes les lignes (top 10 + reste) dans les stats partagées, pour que les amis voient « Autres »
 {const _f=fullStats;fullStats=function(){const s=_f.apply(this,arguments);const lc={};T.forEach(x=>legsOf(x).forEach(g=>lc[g.l]=(lc[g.l]||0)+1));const a=Object.entries(lc).sort((p,q)=>q[1]-p[1]);
  s.bl=a.slice(0,10);s.bo=a.slice(10).reduce((n,e)=>n+e[1],0);s.lb=ME&&(ME.lb===1||ME.lb===0)?ME.lb:null;s.v=3;return s}}
-{const _c=cleanSum;cleanSum=function(u){const r=_c.apply(this,arguments);if(r){r.bo=num(u&&u.bo);r.yr=cleanP(u&&u.yr)}return r}}
-{const _p=pStats;pStats=function(){const r=_p.apply(this,arguments);const y=new Date().getFullYear();r.yr={k:String(y),...perSum(T.filter(x=>new Date(x.t).getFullYear()==y))};return r}}
+{const _c=cleanSum;cleanSum=function(u){const r=_c.apply(this,arguments);if(r){r.bo=num(u&&u.bo);r.yr=cleanP(u&&u.yr);r.all=cleanP(u&&u.all)}return r}}
+{const _p=pStats;pStats=function(){const r=_p.apply(this,arguments);const y=new Date().getFullYear();r.yr={k:String(y),...perSum(T.filter(x=>new Date(x.t).getFullYear()==y))};r.all={k:'all',...perSum(T)};return r}}
 // renvoie les stats mises à jour une fois (nouvelle version des stats partagées)
 setTimeout(()=>{try{if(!ME||typeof OFFLINE!='undefined'&&OFFLINE)return;const k='mwsv_'+ME.id;if(localStorage.getItem(k)!=='3'){localStorage.setItem(k,'3');save()}}catch(_){}},5000);
 
@@ -2732,12 +2732,12 @@ Object.assign(RARF,{bingo:2,tic:2});
 //  Classement des amis : semaine / mois / année
 // =====================================================================
 let LBPER='mo';
-const perKey=p=>p=='wk'?wkKey(new Date()):p=='yr'?String(new Date().getFullYear()):monKey(new Date());
+const perKey=p=>p=='wk'?wkKey(new Date()):p=='yr'?String(new Date().getFullYear()):p=='all'?'all':monKey(new Date());
 function leaderboard(){const key=perKey(LBPER),me=myFull();const rows=[{id:ME.id,p:ME.pseudo,av:ME.avatar,v:me[LBPER]}];
  FR.forEach(id=>{const p=PROF[id];if(p&&p.sum)rows.push({id,p:p.pseudo,av:p.sum.avatar,v:p.sum[LBPER]})});
  return rows.map(r=>({...r,x:r.v&&r.v.k==key?r.v[chalMetric]||0:0})).sort((a,b)=>b.x-a.x)}
-{const _c=challengesHTML;challengesHTML=function(){let h=_c.apply(this,arguments);const N={wk:'de la semaine',mo:'du mois',yr:'de l’année'};
- return h.replace('<h2>🏆 Classement du mois</h2><div class="chips">',`<h2>🏆 Classement ${N[LBPER]}</h2><div class="chips lbper">${[['wk','Semaine'],['mo','Mois'],['yr','Année']].map(([k,l])=>`<button data-lbp="${k}" class="${k==LBPER?'on':''}">${l}</button>`).join('')}</div><div class="chips">`)}}
+{const _c=challengesHTML;challengesHTML=function(){let h=_c.apply(this,arguments);const N={wk:'de la semaine',mo:'du mois',yr:'de l’année',all:'depuis le début'};
+ return h.replace('<h2>🏆 Classement du mois</h2><div class="chips">',`<h2>🏆 Classement ${N[LBPER]}</h2><div class="chips lbper">${[['wk','Semaine'],['mo','Mois'],['yr','Année'],['all','Tout']].map(([k,l])=>`<button data-lbp="${k}" class="${k==LBPER?'on':''}">${l}</button>`).join('')}</div><div class="chips">`)}}
 
 // remplace seulement la carte du classement (sans réanimer toute la page)
 function lbSwap(){const cur=document.querySelector('#frb [data-lbm]'),card=cur&&cur.closest('.card');if(!card)return renderFr();const t=document.createElement('div');t.innerHTML=challengesHTML();const nb=t.querySelector('[data-lbm]'),nc=nb&&nb.closest('.card');if(!nc)return renderFr();nc.style.animation='none';card.replaceWith(nc)}
