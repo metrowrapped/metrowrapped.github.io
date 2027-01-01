@@ -2228,7 +2228,7 @@ document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest
  const i=Math.round(t.scrollLeft/t.clientWidth);if(i>=2){G('modal').classList.add('hide');return}t.scrollTo({left:(i+1)*t.clientWidth,behavior:'smooth'})});
 document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!='ritr')return;const i=Math.round(t.scrollLeft/t.clientWidth);
  document.querySelectorAll('#ridots i').forEach((d,k)=>d.classList.toggle('on',k==i));const b=document.querySelector('.ri-next');if(b)b.textContent=i>=2?'C’est parti !':'Suivant'},true);
-function rkIntroOnce(){if(!ME)return;const k='mwri_'+ME.id;if(rkGet(k))return;rkPut(k,'1');setTimeout(()=>{try{if(G('modal').classList.contains('hide'))rkIntro()}catch(_){}},900)}
+function rkIntroOnce(){if(!ME)return;const k='mwri_'+ME.id;if(rkGet(k))return;rkPut(k,'1')}
 
 
 // ----- favoris : petit mot optionnel avant d'enregistrer -----
@@ -2802,11 +2802,6 @@ function wrapAnn(){const n12=T.filter(x=>{const d=new Date(x.t);return d.getFull
  G('modal').innerHTML=`<div class="box lbpop"><div class="lbhero"><i class="s s1">✦</i><i class="s s2">✦</i><i class="s s3">✦</i><div class="lbtro">🎁</div><span class="lbnew">NOUVEAU</span><h2>Le Wrapped de décembre est là !</h2><p>Ton mois de décembre en histoires animées, à revivre et à partager.</p></div>
 <ul class="lbpts"><li><i>🚇</i><span><b>Tes lignes, tes gares, tes records</b>Ton top du mois, ton temps passé sous terre et tes kilomètres.</span></li><li><i>📸</i><span><b>À partager en image</b>Une image prête pour tes stories, avec ton pseudo.</span></li><li><i>🗓️</i><span><b>Et chaque mois ensuite</b>Le Wrapped du mois se débloque dès son dernier jour. Ton année 2026 est aussi disponible.</span></li></ul>
 <div class="b2"><button data-no="1">Plus tard</button>${main}</div></div>`;G('modal').classList.remove('hide')}
-(function(){let n=0;const iv=setInterval(()=>{try{if(++n>80){clearInterval(iv);return}if(!ME||!ME.id)return;if(!T.length)return;const k='mwwrdec26_'+ME.id;let done=false;try{done=!!localStorage.getItem(k)}catch(_){}if(done){clearInterval(iv);return}
- if(document.hidden||!G('modal').classList.contains('hide'))return;let seen=true;try{seen=!!localStorage.getItem('mwri_'+ME.id)}catch(_){}if(!seen)return;
- if(ME.lb==null&&!lbExcl())return;
- const now=new Date();if(now<new Date(2026,11,31))return;
- clearInterval(iv);try{localStorage.setItem(k,'1')}catch(_){}wrapAnn()}catch(_){}},2500)})();
 
 
 // ----- admin : derniers inscrits (visible seulement pour Patatou) -----
