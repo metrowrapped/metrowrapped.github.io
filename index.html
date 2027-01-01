@@ -3677,7 +3677,7 @@ function lbRemind(){const n=LBD?LBD.length:0;G('modal').innerHTML=`<div class="b
 (function(){let n=0;const iv=setInterval(()=>{try{if(++n>120){clearInterval(iv);return}if(!ME||!ME.id||document.hidden||!G('modal').classList.contains('hide'))return;
  let seen=true;try{seen=!!localStorage.getItem('mwri_'+ME.id)}catch(_){}if(!seen)return;
  const ks='mwsz'+SZ()+'_'+ME.id,kr='mwlbr1_'+ME.id,g=k=>{try{return !!localStorage.getItem(k)}catch(_){return true}},s=k=>{try{localStorage.setItem(k,'1')}catch(_){}};
- if(!g(ks)){s(ks);szPopup();return}
+ s(ks);
  if(ME.lb===0&&!lbExcl()&&!g(kr)){s(kr);lbLoad(true);setTimeout(()=>{if(G('modal').classList.contains('hide'))lbRemind()},900);return}
  if(ME.lb!=null||lbExcl())clearInterval(iv)}catch(_){}},3000)})();
 
