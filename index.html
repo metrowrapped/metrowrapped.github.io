@@ -775,9 +775,11 @@ input.hpx{touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:none;user-sele
 .szb{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--g) 9%,var(--card));border:1px solid var(--bd)}
 .szb .szt{display:flex;flex-direction:column;gap:2px}.szb .szt b{font-size:16px}.szb .szt span{font-size:12.5px;color:var(--mut)}
 .szb .szx{text-align:right;display:flex;flex-direction:column}.szb .szx span{font-size:11px;color:var(--mut);letter-spacing:.04em}.szb .szx b{font-size:16px}
-.szb button{grid-column:1/-1;width:100%}
-.szmb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent)}
-.szmb div{display:flex;flex-direction:column}.szmb span{font-size:12.5px;color:var(--mut)}.szmb button{flex:none}
+.szb{padding:8px 12px;margin:8px 0 2px;border-radius:14px}.szb .szt b{font-size:14px}.szb .szt span{font-size:11.5px}
+.szb .szi{display:flex;gap:6px}.szb .szi button{width:38px;height:38px;padding:0;border-radius:12px;font-size:17px;background:var(--card);border:1px solid var(--bd);color:inherit}
+.szb>button{grid-column:1/-1;width:100%}
+.szmb{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent)}
+.szmb b{font-size:13.5px;white-space:nowrap}.szmb button{flex:none;width:auto;height:34px;padding:0 14px;border-radius:999px;font-size:13px;white-space:nowrap}
 .ttls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 8px}
 .ttl{font-size:12px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;color:#5a3d00;background:linear-gradient(135deg,#ffe58a,#f2b51c 55%,#c98a00);box-shadow:0 2px 8px rgba(200,140,0,.35)}
 .nm.pz1,.nm.pz2,.nm.pz3{font-weight:800;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -3652,14 +3654,14 @@ function ttlHTML(uid){const w=szWinners(uid);return w.length?`<div class="ttls">
 // ----- page des rangs : bandeau de saison + carte de la saison -----
 {const _r=ranksOpen;ranksOpen=function(){_r.apply(this,arguments);try{const h=G('modal').querySelector('.rkh');if(!h)return;const n=SZ(),d=document.createElement('div');d.className='szb';
  let life=0;try{life=xpLife().total}catch(_){}
- d.innerHTML=n>=1?`<div class="szt"><b>Saison ${n}</b><span>${szRange(n)} · fin dans ${szLeft()} jour${szLeft()>1?'s':''}</span></div><div class="szx"><span>XP à vie</span><b>${life.toLocaleString('fr-FR')}</b></div><button class="alt" data-szmap="1">🗺️ Ma carte de la saison</button><button class="alt" data-szinfo="1">ℹ️ Comment marche la saison ?</button>`
+ d.innerHTML=n>=1?`<div class="szt"><b>Saison ${n}</b><span>${szLeft()} j restants · XP à vie ${life.toLocaleString('fr-FR')}</span></div><div class="szi"><button data-szmap="1" aria-label="Ma carte de la saison">🗺️</button><button data-szinfo="1" aria-label="Comment marche la saison ?">ℹ️</button></div>`
   :`<div class="szt"><b>Saison 1 : demain</b><span>Le 1er janvier à minuit, tout le monde repart à 0 XP.</span></div><button class="alt" data-szinfo="1">ℹ️ Comment marche la saison ?</button>`;
  h.after(d);const rr=G('modal').querySelector('.rkrules');if(rr)rr.insertAdjacentHTML('beforeend','<p><b>Saisons</b> : l’XP repart à 0 le 1er janvier, le 1er mai et le 1er septembre. Seuls les trajets datés pendant la saison (et après ton inscription) comptent. Tes badges et stations rapportent à nouveau de l’XP quand tu les refais.</p>')}catch(e){console.error(e)}}}
 let MSEAS=false,MSEAS_REQ=false;
 {const _v=mapVis;mapVis=function(){if(!MSEAS)return _v.apply(this,arguments);const keep=T;T=szTrips();try{return _v.apply(this,arguments)}finally{T=keep}}}
 {const _c=mapCover;mapCover=function(){if(!MSEAS)return _c.apply(this,arguments);const keep=T;T=szTrips();try{return _c.apply(this,arguments)}finally{T=keep}}}
 {const _s=show;show=function(t){if(!(t=='map'&&MSEAS_REQ))MSEAS=false;MSEAS_REQ=false;return _s.apply(this,arguments)}}
-{const _m=mapShow;mapShow=function(){const r=_m.apply(this,arguments);try{if(MSEAS){const p=G('p-map'),n=SZ();p.insertAdjacentHTML('afterbegin',`<div class="card szmb"><div><b>🗺️ Carte de la saison ${n}</b><span>Les stations visitées depuis le 1er ${new Date(szStart(n)).toLocaleDateString('fr-FR',{month:'long'})}</span></div><button class="alt" data-szmapx="1">Carte complète</button></div>`)}}catch(_){}return r}}
+{const _m=mapShow;mapShow=function(){const r=_m.apply(this,arguments);try{if(MSEAS){const p=G('p-map'),n=SZ();p.insertAdjacentHTML('afterbegin',`<div class="card szmb"><b>🗺️ Saison ${n}</b><button class="alt" data-szmapx="1">Voir tout le réseau</button></div>`)}}catch(_){}return r}}
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)return;
  if(e.target.closest('[data-szmap]')){e.stopImmediatePropagation();G('modal').classList.add('hide');MSEAS=true;MSEAS_REQ=true;MVIS=null;show('map');return}
  if(e.target.closest('[data-szmapx]')){e.stopImmediatePropagation();MSEAS=false;MVIS=null;show('map');return}
