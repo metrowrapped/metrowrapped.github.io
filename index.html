@@ -2785,7 +2785,7 @@ document.addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)r
  if(b=e.target.closest('[data-lbm]')){e.stopImmediatePropagation();chalMetric=b.dataset.lbm;lbSwap();return}
  if(b=e.target.closest('[data-lbmore]')){LBMORE+=50;lbRender();return}
  if(e.target.closest('[data-lbr]')){lbLoad(true);return}
- if(b=e.target.closest('[data-lbset]')){const v=+b.dataset.lbset,pop=b.closest('.lbpop');lbSet(v);if(pop){G('modal').classList.add('hide');if(v==1){LBTAB='lb';setTimeout(ranksOpen,250)}}return}},true);
+ if(b=e.target.closest('[data-lbset]')){const v=+b.dataset.lbset,pop=b.closest('.lbpop');if(v==0&&pop){try{localStorage.setItem('mwlbr1_'+ME.id,'1')}catch(_){}}lbSet(v);if(pop){G('modal').classList.add('hide');if(v==1){LBTAB='lb';setTimeout(ranksOpen,250)}}return}},true);
 
 // ----- pop-up de présentation (une seule fois par compte, sauf baz et Ant) -----
 const lbExcl=()=>['baz','ant'].includes(String((ME&&(ME.pseudo||ME.username))||'').trim().toLowerCase());
@@ -2802,7 +2802,7 @@ function wrapAnn(){const n12=T.filter(x=>{const d=new Date(x.t);return d.getFull
  G('modal').innerHTML=`<div class="box lbpop"><div class="lbhero"><i class="s s1">✦</i><i class="s s2">✦</i><i class="s s3">✦</i><div class="lbtro">🎁</div><span class="lbnew">NOUVEAU</span><h2>Le Wrapped de décembre est là !</h2><p>Ton mois de décembre en histoires animées, à revivre et à partager.</p></div>
 <ul class="lbpts"><li><i>🚇</i><span><b>Tes lignes, tes gares, tes records</b>Ton top du mois, ton temps passé sous terre et tes kilomètres.</span></li><li><i>📸</i><span><b>À partager en image</b>Une image prête pour tes stories, avec ton pseudo.</span></li><li><i>🗓️</i><span><b>Et chaque mois ensuite</b>Le Wrapped du mois se débloque dès son dernier jour. Ton année 2026 est aussi disponible.</span></li></ul>
 <div class="b2"><button data-no="1">Plus tard</button>${main}</div></div>`;G('modal').classList.remove('hide')}
-(function(){let n=0;const iv=setInterval(()=>{try{if(++n>80){clearInterval(iv);return}if(!ME||!ME.id)return;const k='mwwrdec26_'+ME.id;let done=false;try{done=!!localStorage.getItem(k)}catch(_){}if(done){clearInterval(iv);return}
+(function(){let n=0;const iv=setInterval(()=>{try{if(++n>80){clearInterval(iv);return}if(!ME||!ME.id)return;if(!T.length)return;const k='mwwrdec26_'+ME.id;let done=false;try{done=!!localStorage.getItem(k)}catch(_){}if(done){clearInterval(iv);return}
  if(document.hidden||!G('modal').classList.contains('hide'))return;let seen=true;try{seen=!!localStorage.getItem('mwri_'+ME.id)}catch(_){}if(!seen)return;
  if(ME.lb==null&&!lbExcl())return;
  const now=new Date();if(now<new Date(2026,11,31))return;
